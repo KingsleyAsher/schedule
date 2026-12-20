@@ -3,295 +3,560 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <title>2623606 班 · 课程表 | 2026 秋季学期</title>
 <style>
+/* ══════════════════════════════════════════════════════════════
+   设计令牌：纸墨底色 + 宋体标题 + 分类色只承载信息
+   ══════════════════════════════════════════════════════════════ */
 :root{
-  --bg:#f6f7f9; --card:#ffffff; --ink:#16181d; --ink2:#5b6270; --ink3:#8b93a1;
-  --line:#e6e8ec; --line2:#f0f2f5; --accent:#2563eb;
-  --major:#2563eb; --major-bg:#e8f0fe;
-  --lang:#c2410c;  --lang-bg:#ffede0;
-  --pol:#7c3aed;   --pol-bg:#f0e9fe;
-  --pe:#047857;    --pe-bg:#dcf5ea;
-  --talk:#0e7490;  --talk-bg:#d9f3f8;
-  --warn:#b45309;  --warn-bg:#fef3c7;
-  --shadow:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.06);
-  --r:14px;
+  color-scheme: light dark;
+  --pad: 24px;
+  --paper:#F2F3EE; --surface:#FCFCF9; --surface-2:#F6F7F2;
+  --ink:#1C2520; --ink-2:#4D5852; --ink-3:#8A938D;
+  --rule:#D8DDD5; --rule-soft:#E6E9E2;
+  --accent:#1F4B43; --accent-ink:#F2F3EE;
+  --deep:#1B2622; --on-deep:#EEF1EA; --deep-accent:#F4A594;
+  --exam:#C13A2B; --exam-bg:#F9E6E1; --exam-solid:#C13A2B; --on-exam-solid:#FFF7F5;
+  --holiday:#9C6A12; --holiday-bg:#F7EDD5;
+  --event:#5E6B66; --event-bg:#E7EBE6;
+  --major:#2E568A; --major-bg:#E3ECF6;
+  --lang:#AD5C27;  --lang-bg:#F8EBDD;
+  --pol:#6C4E9E;   --pol-bg:#EEE8F8;
+  --pe:#2C7A59;    --pe-bg:#E0F1E8;
+  --talk:#1E7688;  --talk-bg:#DDF0F4;
+  --rail-base:#E6E9E2; --rail-event:#B9C5BC;
+  --blur-bg: color-mix(in srgb, var(--paper) 86%, transparent);
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STZhongsong","华文中宋","SimSun",serif;
+  --sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC","Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --bg:#0f1115; --card:#171a20; --ink:#e9ecf1; --ink2:#a7b0be; --ink3:#7c8595;
-    --line:#252a33; --line2:#1e222a;
-    --major:#7aa7ff; --major-bg:#16233c;
-    --lang:#ff9d5c;  --lang-bg:#3a2416;
-    --pol:#b79bff;   --pol-bg:#241a3d;
-    --pe:#4ccf9e;    --pe-bg:#10301f;
-    --talk:#5fd0e8;  --talk-bg:#0d2b33;
-    --warn:#f0c264;  --warn-bg:#3a2e10;
-    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.35);
+    --paper:#101614; --surface:#161E1B; --surface-2:#1B2420;
+    --ink:#E7ECE6; --ink-2:#A7B3AC; --ink-3:#73807A;
+    --rule:#28332E; --rule-soft:#1F2925;
+    --accent:#8FC7B6; --accent-ink:#0E1714;
+    --deep:#222E29; --on-deep:#E7ECE6; --deep-accent:#F4A594;
+    --exam:#F0897A; --exam-bg:#3A201C; --exam-solid:#D96A58; --on-exam-solid:#1B0F0D;
+    --holiday:#E2B45E; --holiday-bg:#362A12;
+    --event:#9DA9A3; --event-bg:#212B27;
+    --major:#8FB4E6; --major-bg:#1A2A3E;
+    --lang:#E5A26B;  --lang-bg:#38271A;
+    --pol:#B9A0EC;   --pol-bg:#29203F;
+    --pe:#70C99F;    --pe-bg:#16332A;
+    --talk:#73C2D6;  --talk-bg:#12303A;
+    --rail-base:#232D29; --rail-event:#3E4C45;
   }
 }
+@media (max-width:640px){ :root{ --pad:16px; } }
+
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0; background:var(--bg); color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
-  font-size:15px; line-height:1.6; letter-spacing:.01em;
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
 }
-.wrap{max-width:1180px;margin:0 auto;padding:0 16px 72px}
+.sheet{max-width:1180px;margin:0 auto;padding:0 var(--pad) 80px}
 
-/* ── header ── */
-header{padding:34px 0 20px}
-.eyebrow{font-size:12.5px;color:var(--ink3);letter-spacing:.08em;font-weight:600;text-transform:uppercase}
-h1{margin:6px 0 4px;font-size:29px;line-height:1.25;letter-spacing:-.02em;font-weight:750}
-.sub{color:var(--ink2);font-size:14px}
-.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 13px;box-shadow:var(--shadow)}
-.stat b{display:block;font-size:19px;line-height:1.2;font-variant-numeric:tabular-nums;font-weight:700}
-.stat span{font-size:11.5px;color:var(--ink3)}
+/* 类别色：组件内用 --c / --cbg，一处定义全局复用 */
+.t-major{--c:var(--major);--cbg:var(--major-bg)}
+.t-lang {--c:var(--lang); --cbg:var(--lang-bg)}
+.t-pol  {--c:var(--pol);  --cbg:var(--pol-bg)}
+.t-pe   {--c:var(--pe);   --cbg:var(--pe-bg)}
+.t-talk {--c:var(--talk); --cbg:var(--talk-bg)}
 
-/* ── tabs ── */
-nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);margin:0 -16px 22px;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-.tab{flex:none;border:1px solid transparent;background:transparent;color:var(--ink2);font:inherit;font-size:14px;font-weight:600;padding:8px 15px;border-radius:9px;cursor:pointer;white-space:nowrap;transition:.14s}
-.tab:hover{background:var(--line2);color:var(--ink)}
-.tab[aria-selected="true"]{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow)}
+/* ══════════════ 页眉（报头 + 今天 + 学期校历轨） ══════════════ */
+.mast{padding:38px 0 0}
+.mast-top{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap}
+.school{font-size:13px;color:var(--ink-2);margin:0 0 14px;letter-spacing:.03em}
+.mast h1{font-family:var(--serif);font-weight:700;font-size:clamp(34px,4.6vw,52px);line-height:1.12;letter-spacing:.015em;margin:0}
+.term{color:var(--ink-2);font-size:13.5px;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 18px}
+.term span{white-space:nowrap}
+.today-card{flex:none;border-left:2px solid var(--ink);padding:2px 0 2px 18px;min-width:220px}
+.t-k{display:block;font-size:12px;color:var(--ink-3);letter-spacing:.06em}
+.t-date{display:flex;align-items:baseline;gap:10px;font-family:var(--serif);font-weight:700;font-size:30px;line-height:1.25;margin-top:4px;letter-spacing:.01em}
+.t-date small{font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--ink-2);letter-spacing:0}
+.t-meta{display:block;font-size:13px;color:var(--ink-2);margin-top:3px}
+.t-meta b{color:var(--exam)}
+
+.rail-wrap{margin-top:32px}
+.rail-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.rail-head b{font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.05em}
+.rail-legend{display:flex;gap:14px;font-size:11.5px;color:var(--ink-3);flex-wrap:wrap}
+.rail-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.rail-scroll{overflow-x:auto;scrollbar-width:thin}
+.rail-inner{position:relative;min-width:760px}
+.rail-flags{position:relative;height:24px}
+.rf{position:absolute;bottom:3px;transform:translateX(-100%);padding-right:8px;font-size:12px;font-weight:700;color:var(--exam);white-space:nowrap}
+.rail-track{position:relative;display:flex;height:22px;border-radius:4px}
+.rd{display:block;flex:1 1 0;min-width:0;position:relative;background:var(--rail-base)}
+.rd:first-child{border-radius:4px 0 0 4px}
+.rd:last-child{border-radius:0 4px 4px 0}
+.rd.k-event{background:var(--rail-event)}
+.rd.k-holiday{background:var(--holiday)}
+.rd.k-exam{background:var(--exam-solid)}
+.rd.wk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:color-mix(in srgb,var(--paper) 65%,transparent)}
+.rd[data-w]{cursor:pointer}
+.rd[data-w]:hover{filter:brightness(.94)}
+.rail-today{position:absolute;top:-6px;bottom:-6px;width:2px;margin-left:-1px;background:var(--ink);border-radius:2px;z-index:3;pointer-events:none;box-shadow:0 0 0 1px color-mix(in srgb,var(--paper) 80%,transparent)}
+.rail-today::before{content:"";position:absolute;top:-2px;left:50%;transform:translateX(-50%);width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.rail-exam{position:absolute;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:var(--exam-solid);border:2px solid var(--surface);transform:rotate(45deg);z-index:2;pointer-events:none}
+.rail-axis{position:relative;height:22px;margin-top:7px;font-size:11.5px;color:var(--ink-3)}
+.ram{position:absolute;top:0;padding-left:5px;white-space:nowrap;line-height:17px}
+.ram::before{content:"";position:absolute;left:0;top:-5px;width:1px;height:4px;background:var(--ink-3)}
+.raxis-today{position:absolute;top:1px;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:11px;font-weight:700;line-height:17px;padding:0 7px;border-radius:99px;white-space:nowrap}
+.raxis-exam{position:absolute;top:1px;transform:translateX(-100%);background:var(--exam-solid);color:var(--on-exam-solid);font-size:11px;font-weight:700;line-height:17px;padding:0 7px;border-radius:99px;white-space:nowrap}
+
+/* 重要考试倒数 + 学期总览 */
+.keydates{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;margin-top:20px}
+.kd{display:flex;align-items:center;gap:16px;padding:12px 16px;border:1px solid var(--rule);border-radius:12px;background:var(--surface)}
+.kd.kd-exam{border-color:color-mix(in srgb,var(--exam) 34%,var(--rule));background:var(--exam-bg)}
+.kd-label{display:block;font-weight:700;font-size:14px;color:var(--exam);line-height:1.4}
+.kd-when{display:block;font-size:12px;color:var(--ink-2);margin-top:1px;white-space:nowrap}
+.kd-count{display:flex;align-items:baseline;gap:3px;color:var(--exam);margin-left:auto;padding-left:10px;font-family:var(--serif);white-space:nowrap}
+.kd-count b{font-size:30px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.kd-count span{font-size:12px;font-weight:600;font-family:var(--sans)}
+.kd-count.txt b{font-size:19px;padding-bottom:3px}
+.kd.past{opacity:.55}
+.kd-stats{margin-left:auto;align-self:center;display:flex;gap:6px 18px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2)}
+.kd-stats span{white-space:nowrap}
+.kd-stats b{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--ink);margin-right:3px;font-variant-numeric:tabular-nums}
+
+/* ══════════════ 吸顶导航 ══════════════ */
+.nav{position:sticky;top:0;z-index:40;margin-top:28px;background:var(--blur-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.nav-in{max-width:1180px;margin:0 auto;padding:0 var(--pad);height:54px;display:flex;align-items:center;gap:22px;overflow-x:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.nav-brand{font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.03em;white-space:nowrap}
+.tabs{display:flex;height:100%;gap:2px}
+.tab{appearance:none;border:0;background:none;height:100%;padding:0 14px;font-size:14.5px;font-weight:600;color:var(--ink-2);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:color .14s,border-color .14s}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.nav-term{margin-left:auto;font-size:12.5px;color:var(--ink-3);white-space:nowrap}
+@media (max-width:640px){
+  .nav-brand{display:none}
+  .nav-term{display:none}
+  .tab{padding:0 12px;font-size:14px}
+}
+
+/* ══════════════ 周课表 ══════════════ */
+.panel{padding-top:20px}
 .panel[hidden]{display:none}
-
-/* ── legend ── */
-.legend{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
-.lg{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink2);background:var(--card);border:1px solid var(--line);padding:5px 11px;border-radius:999px}
-.dot{width:9px;height:9px;border-radius:3px;flex:none}
-
-/* ── week picker ── */
-/* 2026-10-05 按本人要求：把这一条钉在顶部（顶部导航之下），
-   滚到下面看课表时也能随时切周、随手点「回到本周」。
-   --navh 由 JS 实测导航高度写入，避免写死像素数在字体/换行变化时错位。 */
-.picker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-  position:sticky;top:var(--navh,52px);z-index:20;
-  background:color-mix(in srgb,var(--bg) 92%,transparent);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);
-  padding:8px 0;margin:-8px 0 16px}
-.picker label{font-size:13px;color:var(--ink2);font-weight:600}
-.weeks{display:flex;gap:5px;overflow-x:auto;padding:3px;scrollbar-width:none;flex:1;min-width:0}
+.weekbar{position:sticky;top:var(--navh,55px);z-index:30;margin:0 calc(var(--pad) * -1);padding:10px var(--pad);background:var(--blur-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--rule)}
+.wb-in{display:flex;align-items:center;gap:8px}
+.wb-arrow{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--rule);background:var(--surface);color:var(--ink-2);cursor:pointer;font-size:17px;line-height:1;display:grid;place-items:center;transition:border-color .14s,color .14s}
+.wb-arrow:hover:not(:disabled){border-color:var(--ink);color:var(--ink)}
+.wb-arrow:disabled{opacity:.32;cursor:default}
+.weeks{display:flex;gap:4px;overflow-x:auto;padding:2px;scrollbar-width:none;flex:1;min-width:0}
 .weeks::-webkit-scrollbar{display:none}
-.wbtn{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);font:inherit;font-size:12.5px;font-weight:650;min-width:42px;padding:6px 9px;border-radius:8px;cursor:pointer;font-variant-numeric:tabular-nums;transition:.12s}
-.wbtn:hover{border-color:var(--ink3);color:var(--ink)}
-.wbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-.wbtn .n{display:block;font-size:9.5px;font-weight:500;opacity:.72;letter-spacing:0}
+.wbtn{flex:0 0 auto;width:48px;padding:7px 0 6px;border:1px solid var(--rule);background:var(--surface);border-radius:8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;transition:border-color .12s,background .12s}
+.wbtn .wn{font-size:12px;font-weight:700;line-height:1.25;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.wbtn .wd{font-size:10px;color:var(--ink-3);line-height:1.2;font-variant-numeric:tabular-nums}
+.wbtn:hover{border-color:var(--ink-3)}
+.wbtn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink)}
+.wbtn[aria-pressed="true"] .wn,.wbtn[aria-pressed="true"] .wd{color:var(--paper)}
+.wbtn.has-exam::after{content:"";position:absolute;top:4px;right:4px;width:5px;height:5px;border-radius:50%;background:var(--exam-solid)}
+.wbtn.nowbtn{width:auto;height:44px;padding:0 13px;flex-direction:row;justify-content:center;font-size:12.5px;font-weight:700;background:var(--accent);border-color:var(--accent);color:var(--accent-ink);white-space:nowrap}
+.wbtn.nowbtn:hover{filter:brightness(1.08);border-color:var(--accent)}
+@media (max-width:520px){ .wbtn.nowbtn{padding:0 10px;font-size:12px} .wbtn{width:44px} }
 
-/* ── timetable grid ── */
-.gridcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
-.grid{display:grid;grid-template-columns:74px repeat(7,minmax(0,1fr));min-width:0}
-.gh{padding:11px 6px;text-align:center;font-size:12.5px;font-weight:700;color:var(--ink2);background:var(--line2);border-bottom:1px solid var(--line)}
-.gh.wk{color:var(--ink3)}
-.gh.we{color:var(--ink3);opacity:.55}
-.gt{padding:10px 6px;text-align:center;font-size:10.5px;color:var(--ink3);background:var(--line2);border-right:1px solid var(--line);border-bottom:1px solid var(--line);line-height:1.35;font-variant-numeric:tabular-nums}
-.gt b{display:block;font-size:12px;color:var(--ink2);font-weight:700}
-.gc{border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:6px;min-height:74px;display:flex;flex-direction:column;gap:5px}
-.gc:last-child{border-right:0}
-.gc.dim{background:color-mix(in srgb,var(--line2) 45%,transparent)}
-.gc.ev-day{background:color-mix(in srgb,var(--warn) 7%,transparent)}
-.ev{padding:6px 8px;border-radius:9px;font-size:11.5px;line-height:1.45;border:1px solid;background:var(--card)}
-.ev b{display:block;font-size:13px;font-weight:700;letter-spacing:-.01em}
-.ev .m{color:var(--ink2);font-size:11px;font-variant-numeric:tabular-nums}
-.ev .r{color:var(--ink3);font-size:10.5px}
-.ev.t-major{color:var(--major);border-color:color-mix(in srgb,var(--major) 30%,transparent);background:var(--major-bg)}
-.ev.t-lang{color:var(--lang);border-color:color-mix(in srgb,var(--lang) 30%,transparent);background:var(--lang-bg)}
-.ev.t-pol{color:var(--pol);border-color:color-mix(in srgb,var(--pol) 30%,transparent);background:var(--pol-bg)}
-.ev.t-pe{color:var(--pe);border-color:color-mix(in srgb,var(--pe) 30%,transparent);background:var(--pe-bg)}
-.ev.t-talk{color:var(--talk);border-color:color-mix(in srgb,var(--talk) 30%,transparent);background:var(--talk-bg)}
-.ev.t-rest{color:var(--ink3);border-color:var(--line);background:var(--line2)}
-.ev.t-makeup{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 34%,transparent);background:var(--warn-bg)}
-.gc.mk-day{background:color-mix(in srgb,var(--warn) 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--warn) 26%,transparent)}
-.gh .mkb{display:inline-block;margin-left:4px;padding:1px 5px;border-radius:99px;font-size:10px;font-weight:700;color:var(--warn);background:var(--warn-bg)}
-.mkline{margin:10px 0 0;padding:10px 14px;border-radius:10px;font-size:12.5px;line-height:1.6;color:var(--warn);background:var(--warn-bg);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent)}
-.ev b,.ev .m,.ev .r{color:inherit}
-.ev .m,.ev .r{opacity:.82}
-.empty{color:var(--ink3);font-size:11px;text-align:center;padding:14px 0;opacity:.5}
-.weeknote{margin-top:14px;font-size:13px;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:11px 14px}
-/* 回到本周按钮（2026-09-10 新增；2026-10-05 改为**钉在周选择器最左侧**）
-   之前它随周数条一起左右滚走 —— 想翻到 W15 之后再点它，得先把条子拖回最左边。
-   现在 position:sticky; left:0 让它横滚时始终贴住左边缘（灰色阴影表示别的周从它下面滑过去）。 */
-.wbtn.nowbtn{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;
-  position:sticky;left:0;z-index:3;margin-right:7px;
-  box-shadow:7px 0 10px -5px rgba(16,24,40,.22)}
-.wbtn.nowbtn:hover{opacity:.88}
+.weekhead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:22px 0 12px}
+.wh-t{font-family:var(--serif);font-weight:700;font-size:clamp(27px,3vw,36px);line-height:1.15;letter-spacing:.02em;margin:0}
+.wh-t .wh-range{font-family:var(--sans);font-weight:500;font-size:14px;color:var(--ink-2);margin-left:14px;letter-spacing:0;white-space:nowrap}
+.wh-stats{display:flex;gap:18px;align-items:baseline;font-size:13px;color:var(--ink-2)}
+.wh-stats b{font-family:var(--serif);font-size:25px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:2px}
+.wh-notes{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.callout{display:inline-flex;align-items:baseline;gap:6px;font-size:12.5px;line-height:1.5;padding:7px 12px;border-radius:9px;border:1px solid;max-width:100%}
+.callout b{font-weight:700;white-space:nowrap}
+.callout.c-exam{color:var(--exam);background:var(--exam-bg);border-color:color-mix(in srgb,var(--exam) 30%,transparent)}
+.callout.c-tc{color:var(--ink);background:var(--surface);border-color:var(--rule)}
+.callout.c-tc b{color:var(--major)}
+.callout.c-makeup{color:var(--holiday);background:var(--holiday-bg);border-color:color-mix(in srgb,var(--holiday) 30%,transparent)}
+.callout.c-event,.callout.c-empty{color:var(--ink-2);background:var(--surface);border-color:var(--rule)}
 
-/* ── month calendar ── */
-.months{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(298px,1fr));align-items:start}
-.month{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
-.mhead{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
-.mhead b{font-size:16px;letter-spacing:-.01em}
-.mhead span{font-size:12px;color:var(--ink3)}
-.dow{display:grid;grid-template-columns:repeat(7,1fr);background:var(--line2);border-bottom:1px solid var(--line)}
-.dow div{text-align:center;font-size:11px;font-weight:700;color:var(--ink3);padding:7px 0}
-.days{display:grid;grid-template-columns:repeat(7,1fr)}
-.day{min-height:74px;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:5px 4px;display:flex;flex-direction:column;gap:3px;position:relative}
-.day:nth-child(7n){border-right:0}
-.day.out{background:color-mix(in srgb,var(--line2) 55%,transparent);opacity:.5}
-.day .dn{font-size:11.5px;font-weight:700;color:var(--ink2);line-height:1;font-variant-numeric:tabular-nums;display:flex;justify-content:space-between;align-items:center}
-.day .wk{font-size:9px;color:var(--ink3);font-weight:600}
-.day.today{background:color-mix(in srgb,var(--accent) 9%,transparent);box-shadow:inset 0 0 0 2px var(--accent)}
-.chip{border-radius:6px;padding:3px 5px;font-size:10px;line-height:1.32;font-weight:600;border:1px solid;overflow:hidden}
-.chip small{display:block;font-weight:500;opacity:.8;font-size:9px;font-variant-numeric:tabular-nums}
-.chip.c-major{color:var(--major);border-color:color-mix(in srgb,var(--major) 28%,transparent);background:var(--major-bg)}
-.chip.c-lang{color:var(--lang);border-color:color-mix(in srgb,var(--lang) 28%,transparent);background:var(--lang-bg)}
-.chip.c-pol{color:var(--pol);border-color:color-mix(in srgb,var(--pol) 28%,transparent);background:var(--pol-bg)}
-.chip.c-pe{color:var(--pe);border-color:color-mix(in srgb,var(--pe) 28%,transparent);background:var(--pe-bg)}
-.chip.c-talk{color:var(--talk);border-color:color-mix(in srgb,var(--talk) 28%,transparent);background:var(--talk-bg)}
-.chip.c-holiday{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 30%,transparent);background:var(--warn-bg)}
-.chip.c-misc{color:var(--ink2);border-color:var(--line);background:var(--line2)}
-.mfoot{padding:9px 22px;font-size:11px;color:var(--ink3);display:flex;gap:14px;flex-wrap:wrap}
+.legend{display:flex;flex-wrap:wrap;gap:5px 14px;margin:0 0 12px;font-size:12px;color:var(--ink-2)}
+.lg{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.lg i{width:10px;height:10px;border-radius:3px;flex:none}
 
-/* ── courses table ── */
-.courses{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line2);vertical-align:top}
-th{background:var(--line2);font-size:11.5px;color:var(--ink2);font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
-tbody tr:last-child td{border-bottom:0}
-tbody tr:hover{background:color-mix(in srgb,var(--line2) 50%,transparent)}
-td.cname{font-weight:700;white-space:nowrap}
-.pill{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:999px;font-weight:700;border:1px solid;white-space:nowrap}
-.tnum{font-variant-numeric:tabular-nums;color:var(--ink2)}
-h2{font-size:17px;margin:30px 0 12px;letter-spacing:-.01em;font-weight:700}
-h2:first-child{margin-top:0}
-.note{font-size:13px;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px 17px;box-shadow:var(--shadow)}
-.note ul{margin:8px 0 0;padding-left:20px}
-.note li{margin:5px 0}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:13.5px;margin:0}
-.kv dt{color:var(--ink3);white-space:nowrap}
-.kv dd{margin:0}
-footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+/* ── 周网格（桌面） ── */
+.tt-card{background:var(--surface);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+.tt{display:grid;grid-template-columns:86px repeat(7,minmax(0,1fr));grid-template-rows:auto auto repeat(5,minmax(98px,auto));position:relative}
+.tt-corner{grid-column:1;grid-row:1;display:flex;align-items:center;justify-content:center;font-size:11.5px;color:var(--ink-3);background:var(--surface-2);border-bottom:1px solid var(--rule);border-right:1px solid var(--rule)}
+.tt-dh{grid-row:1;padding:11px 6px 9px;text-align:center;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule-soft);background:var(--surface-2);display:flex;flex-direction:column;align-items:center;gap:1px}
+.tt-dh.noborder{border-right:0}
+.tt-dh .dh-dow{font-size:12.5px;font-weight:700;color:var(--ink-2);line-height:1.3}
+.tt-dh .dh-date{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.25}
+.tt-dh.we .dh-dow{color:var(--ink-3)}
+.tt-dh.today{background:var(--ink);border-bottom-color:var(--ink)}
+.tt-dh.today .dh-dow{color:color-mix(in srgb,var(--paper) 75%,transparent)}
+.tt-dh.today .dh-date{color:var(--paper)}
+.tt-dh .dh-mk{font-size:10px;font-weight:700;line-height:16px;padding:0 6px;border-radius:4px;color:var(--holiday);background:var(--holiday-bg)}
+.tt-dh.today .dh-mk{color:var(--paper);background:color-mix(in srgb,var(--paper) 18%,transparent)}
+.tt-alld{padding:6px 4px;display:flex;flex-direction:column;gap:4px;min-width:0;border-bottom:1px solid var(--rule-soft);border-right:1px solid var(--rule-soft)}
+.tt-alld.noborder{border-right:0}
+.alld{--c:var(--event);--cbg:var(--event-bg);display:flex;flex-direction:column;gap:0;padding:6px 8px;border-radius:8px;border:1px solid color-mix(in srgb,var(--c) 26%,transparent);background:var(--cbg);color:var(--c);line-height:1.35;min-width:0}
+.alld.k-holiday,.alld.k-makeup{--c:var(--holiday);--cbg:var(--holiday-bg)}
+.alld.k-exam{--c:var(--exam);--cbg:var(--exam-bg);border-color:color-mix(in srgb,var(--c) 34%,transparent)}
+.alld-tag{font-size:10px;font-weight:700;letter-spacing:.04em;line-height:1.4}
+.alld b{font-size:12.5px;font-weight:700}
+.alld-sub{font-size:11px;opacity:.82}
+.tt-daybg{grid-row:3 / -1;border-right:1px solid var(--rule-soft);background:transparent}
+.tt-daybg.noborder{border-right:0}
+.tt-daybg.bg-we{background:color-mix(in srgb,var(--surface-2) 75%,transparent)}
+.tt-daybg.bg-ev{background:color-mix(in srgb,var(--event) 7%,var(--surface))}
+.tt-daybg.bg-mk{background:color-mix(in srgb,var(--holiday) 9%,var(--surface))}
+.tt-daybg.bg-exam{background:color-mix(in srgb,var(--exam) 7%,var(--surface))}
+.tt-daybg.bg-today{background:color-mix(in srgb,var(--ink) 5%,var(--surface))}
+.tt-gut{grid-column:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 4px;background:var(--surface-2);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule-soft)}
+.tt-gut.noborder{border-bottom:0}
+.tt-gut b{font-family:var(--serif);font-size:14px;font-weight:600;color:var(--ink-2);line-height:1.3}
+.tt-gut span{font-size:10.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.tt-bg{border-bottom:1px solid var(--rule-soft);min-height:98px}
+.tt-bg.noborder{border-bottom:0}
+.tt-cl{z-index:1;padding:5px;display:flex;flex-direction:column;gap:4px;min-height:0;min-width:0}
+.blk{position:relative;flex:1 1 0;min-height:0;min-width:0;display:flex;flex-direction:column;gap:1px;padding:8px 8px 7px 12px;border-radius:9px;background:var(--cbg);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 20%,transparent);overflow:hidden;transition:border-color .14s}
+.blk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
+.blk:hover{border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.blk b{font-size:14.5px;font-weight:700;line-height:1.3;color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blk .room{font-size:12px;line-height:1.4;color:color-mix(in srgb,var(--c) 55%,var(--ink));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blk .room.warn{font-size:11px;font-weight:700;color:var(--exam);margin-top:-1px}
+.blk .tc{margin-top:auto;font-size:11px;line-height:1.45;display:flex;align-items:center;gap:4px;color:color-mix(in srgb,var(--c) 70%,var(--ink));white-space:nowrap;overflow:hidden}
+.tc-tag{font-style:normal;font-size:9.5px;font-weight:700;line-height:14px;padding:0 4px;border-radius:4px;border:1px solid currentColor;flex:none;opacity:.85}
+.blk.compact{padding:5px 6px 4px 10px}
+.blk.compact b{font-size:12.5px}
+.blk.compact .room{font-size:11px}
+.blk.compact .tc{display:none}
 
-@media (max-width:820px){
-  h1{font-size:23px}
-  .grid{grid-template-columns:52px repeat(7,minmax(58px,1fr));font-size:12px}
-  .gc{min-height:62px;padding:4px}
-  .ev{padding:4px 5px;font-size:10.5px;border-radius:7px}
-  .ev b{font-size:11.5px}
-  .ev .r{display:none}
-  .gridcard{overflow-x:auto}
-  .months{grid-template-columns:1fr}
+/* ── 议程列表（手机） ── */
+.agenda{display:none}
+@media (max-width:880px){
+  .tt-card{display:none}
+  .agenda{display:flex;flex-direction:column;gap:10px}
 }
+.ag-day{border:1px solid var(--rule);border-radius:14px;background:var(--surface);overflow:hidden}
+.ag-day.today{border-color:var(--ink)}
+.ag-head{display:flex;align-items:baseline;gap:10px;padding:9px 14px;background:var(--surface-2);border-bottom:1px solid var(--rule-soft)}
+.ag-head b{font-family:var(--serif);font-size:16.5px;font-weight:700}
+.ag-head span{font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.ag-head i{font-style:normal;font-size:11px;font-weight:700;margin-left:auto;color:var(--paper);background:var(--ink);padding:1px 8px;border-radius:99px}
+.ag-body{padding:9px 11px;display:flex;flex-direction:column;gap:6px}
+.ag-body .alld{margin:0}
+.ag-item{display:flex;gap:12px;align-items:flex-start;padding:9px 11px;border-radius:10px;background:var(--cbg);border-left:3px solid var(--c)}
+.ag-time{font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:82px;padding-top:2px;color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+.ag-main{min-width:0}
+.ag-main b{display:block;font-size:14.5px;line-height:1.35;color:var(--c)}
+.ag-meta{display:block;font-size:12px;color:color-mix(in srgb,var(--c) 55%,var(--ink))}
+.ag-none{font-size:12.5px;color:var(--ink-3);padding:3px 3px 4px}
+
+/* ══════════════ 月历 ══════════════ */
+.cal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+@media (max-width:900px){ .cal{grid-template-columns:1fr} }
+.month{background:var(--surface);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+.mhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:14px 16px 12px;border-bottom:1px solid var(--rule)}
+.mhead b{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.03em}
+.mhead span{font-size:12px;color:var(--ink-3)}
+.dow{display:grid;grid-template-columns:repeat(7,1fr);background:var(--surface-2);border-bottom:1px solid var(--rule)}
+.dow div{text-align:center;font-size:11px;font-weight:700;color:var(--ink-2);padding:6px 0}
+.dow div:nth-child(n+6){color:var(--ink-3)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.day{min-height:88px;padding:4px 4px 6px;border-right:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft);display:flex;flex-direction:column;gap:3px;min-width:0;position:relative}
+.day:nth-child(7n){border-right:0}
+.day.out{background:color-mix(in srgb,var(--surface-2) 60%,transparent)}
+.day.we .dnum{color:var(--ink-3)}
+.day.is-ev{background:color-mix(in srgb,var(--event) 6%,var(--surface))}
+.day.is-hol{background:color-mix(in srgb,var(--holiday) 7%,var(--surface))}
+.day.is-mk{background:color-mix(in srgb,var(--holiday) 9%,var(--surface))}
+.day.is-exam{background:color-mix(in srgb,var(--exam) 7%,var(--surface))}
+.day[data-w]{cursor:pointer}
+.day[data-w]:hover{box-shadow:inset 0 0 0 1px var(--ink-3)}
+.dn{display:flex;align-items:baseline;justify-content:space-between;padding:0 2px}
+.dnum{font-family:var(--serif);font-size:14px;font-weight:600;color:var(--ink-2);line-height:1.5;font-variant-numeric:tabular-nums}
+.day.today .dnum{background:var(--ink);color:var(--paper);border-radius:99px;padding:0 6px;margin-left:-3px}
+.dn .wk{font-size:9.5px;color:var(--ink-3);font-weight:600}
+.chip{--c:var(--talk);--cbg:var(--talk-bg);border-radius:6px;padding:3px 5px;background:var(--cbg);border:1px solid color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);line-height:1.32;min-width:0}
+.chip b{display:block;font-size:10.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip small{display:block;font-size:9.5px;font-weight:500;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.chip.c-holiday{--c:var(--holiday);--cbg:var(--holiday-bg)}
+.chip.c-misc{--c:var(--event);--cbg:var(--event-bg)}
+.chip.c-exam{--c:var(--on-exam-solid);--cbg:var(--exam-solid);border-color:var(--exam-solid)}
+.chip.c-exam b{white-space:normal;line-height:1.3}
+.mfoot{padding:9px 16px 12px;border-top:1px solid var(--rule-soft);display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--ink-3);line-height:1.55}
+.mfoot b{color:var(--ink-2);font-weight:600}
+
+/* 重要日期卡（深色） */
+.keycard{background:var(--deep);color:var(--on-deep);border-radius:16px;padding:20px 22px}
+.keycard h3{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.04em;margin:0 0 12px}
+.kc-exam{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--on-deep) 16%,transparent)}
+.kc-exam:first-of-type{border-top:0;padding-top:0}
+.kc-name{font-size:14.5px;font-weight:700}
+.kc-when{font-size:12px;opacity:.72;margin-top:2px;line-height:1.5}
+.kc-count{flex:none;text-align:right;font-family:var(--serif);color:var(--deep-accent);white-space:nowrap}
+.kc-count b{font-size:30px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.kc-count span{font-size:11px;margin-left:3px;font-family:var(--sans)}
+.kc-count.txt b{font-size:19px}
+.kc-list{margin-top:6px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--on-deep) 16%,transparent);display:flex;flex-direction:column;gap:6px;font-size:12.5px}
+.kc-list div{display:flex;gap:12px}
+.kc-list time{flex:none;min-width:5.6em;opacity:.62;font-variant-numeric:tabular-nums}
+
+/* ══════════════ 课程清单 / 说明 / 表格 ══════════════ */
+.sec-t{font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:.03em;margin:34px 0 14px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec-t:first-child{margin-top:0}
+.sec-t small{font-family:var(--sans);font-weight:500;font-size:13px;color:var(--ink-3);letter-spacing:0}
+.course-cols{columns:2;column-gap:16px}
+@media (max-width:820px){ .course-cols{columns:1} }
+.cc{break-inside:avoid;margin:0 0 16px;background:var(--surface);border:1px solid var(--rule);border-top:3px solid var(--c);border-radius:14px;padding:16px 18px 15px}
+.cc-head{display:flex;align-items:flex-start;gap:12px}
+.cc-mark{--c:var(--major);--cbg:var(--major-bg);flex:none;font-family:var(--serif);font-weight:700;font-size:14px;line-height:1.25;color:var(--c);background:var(--cbg);border:1px solid color-mix(in srgb,var(--c) 22%,transparent);border-radius:9px;padding:6px 9px;white-space:nowrap}
+.cc-title{flex:1;min-width:0}
+.cc-title h3{margin:0;font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.3;letter-spacing:.01em}
+.cc-type{font-size:12px;color:var(--ink-3);margin-top:2px}
+.cc-credit{flex:none;text-align:right}
+.cc-credit b{display:block;font-family:var(--serif);font-size:24px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.cc-credit span{display:block;font-size:11px;color:var(--ink-3);margin-top:2px}
+.cc-meta{display:flex;flex-wrap:wrap;gap:3px 18px;margin-top:11px;font-size:12.5px;color:var(--ink-2)}
+.cc-meta b{color:var(--ink);font-weight:600}
+.cc-note{font-size:12px;color:var(--ink-3);margin:8px 0 0;line-height:1.6}
+.cc-times{list-style:none;margin:12px 0 0;padding:12px 0 0;border-top:1px dashed var(--rule);display:flex;flex-direction:column;gap:6px}
+.cc-times li{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 10px;font-size:12.5px;line-height:1.55}
+.ct-day{font-weight:700;color:var(--ink);min-width:2.4em}
+.ct-slot{color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ct-room{color:var(--ink);font-weight:600}
+.ct-wk{color:var(--ink-3);font-size:12px}
+.ct-tc{font-size:11.5px;color:var(--ink-2);display:inline-flex;align-items:center;gap:4px}
+.cc-more{margin-top:10px;border-top:1px dashed var(--rule);padding-top:10px}
+.cc-more summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--ink-2);list-style:none;display:flex;align-items:center;gap:6px}
+.cc-more summary::-webkit-details-marker{display:none}
+.cc-more summary::before{content:"＋";color:var(--ink-3)}
+.cc-more[open] summary::before{content:"－"}
+.cc-more .cc-times{border-top:0;padding-top:8px;margin-top:8px}
+
+.note{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:17px 20px;font-size:13px;color:var(--ink-2);line-height:1.75}
+.note h2,.note h3{font-family:var(--serif);font-weight:700;letter-spacing:.03em;color:var(--ink);margin:0 0 10px}
+.note h3{font-size:17px}
+.note h2{font-size:20px}
+.note p{margin:0 0 8px}
+.note p:last-child{margin-bottom:0}
+.note b{color:var(--ink);font-weight:600}
+.note ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.note li{padding-left:14px;position:relative}
+.note li::before{content:"";position:absolute;left:0;top:.75em;width:5px;height:5px;border-radius:50%;background:var(--ink-3);opacity:.6}
+.note li ul{margin-top:6px}
+.talks{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0}
+.talks dt{font-weight:700;color:var(--ink);white-space:nowrap}
+.talks dd{margin:0}
+
+.table-card{background:var(--surface);border:1px solid var(--rule);border-radius:16px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{background:var(--surface-2);font-size:11.5px;color:var(--ink-2);font-weight:700;padding:9px 12px;text-align:left;border-bottom:1px solid var(--rule);white-space:nowrap}
+tbody td{padding:9px 12px;border-bottom:1px solid var(--rule-soft);vertical-align:top;line-height:1.6}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:color-mix(in srgb,var(--surface-2) 70%,transparent)}
+td.cname{font-weight:700;white-space:nowrap;color:var(--ink)}
+.tnum{font-variant-numeric:tabular-nums;color:var(--ink-2);white-space:nowrap}
+.sub-muted{display:block;font-weight:400;font-size:11.5px;color:var(--ink-3);margin-top:1px}
+.warnline{font-size:11.5px;color:var(--holiday);margin-top:2px;line-height:1.55}
+.today-row{background:var(--talk-bg)}
+.plainlist{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.plainlist li{padding-left:14px;position:relative}
+.plainlist li::before{content:"";position:absolute;left:0;top:.75em;width:5px;height:5px;border-radius:50%;background:var(--ink-3);opacity:.6}
+.plainlist .dim{color:var(--ink-3)}
+
+.info-cols{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,.9fr);gap:20px;align-items:start}
+@media (max-width:920px){ .info-cols{grid-template-columns:1fr} }
+.prose,.side{display:flex;flex-direction:column;gap:18px;min-width:0}
+
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--rule);font-size:12px;color:var(--ink-3);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
 @media print{
-  :root{--bg:#fff;--card:#fff;--shadow:none}
-  body{font-size:11px}
-  nav,.picker,.legend{display:none}
+  body{background:#fff}
+  .nav,.weekbar,.rail-scroll,.legend,.wb-arrow,.nowbtn{display:none!important}
   .panel[hidden]{display:block!important}
-  .months{grid-template-columns:1fr 1fr;gap:10px}
-  .gridcard,.month,.courses,.note{break-inside:avoid;box-shadow:none}
-  .day{min-height:56px}
-  header{padding:0 0 10px}
+  .tt-card{display:block!important}
+  .agenda{display:none!important}
+  .sheet{max-width:none;padding:0}
+  .mast{padding-top:0}
+  .cc,.month,.tt-card{break-inside:avoid}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="sheet">
 
-<header>
-  <div class="eyebrow">东华理工大学 · 数学与应用数学（中外合作）</div>
-  <h1>2623606 班 · 课程表</h1>
-  <div class="sub">2026—2027 学年第 1 学期　|　2026 年 9 月 7 日 — 2027 年 1 月 23 日　|　共 18 个教学周</div>
-  <div class="stats">
-    <div class="stat"><b>10</b><span>门课</span></div>
-    <div class="stat"><b>27.5</b><span>总学分</span></div>
-    <div class="stat"><b>18</b><span>教学周</span></div>
-    <div class="stat"><b id="s-early">—</b><span>早八次数</span></div>
-    <div class="stat"><b id="s-slots">—</b><span>总课时（节）</span></div>
+<header class="mast">
+  <div class="mast-top">
+    <div class="mast-id">
+      <p class="school">东华理工大学　数学与应用数学（中外合作）</p>
+      <h1>2623606 班课程表</h1>
+      <p class="term">
+        <span>2026—2027 学年第 1 学期</span>
+        <span>2026 年 9 月 7 日 — 2027 年 1 月 23 日</span>
+        <span>共 18 个教学周</span>
+      </p>
+    </div>
+    <aside class="today-card" id="today-card" aria-label="今天的安排"></aside>
   </div>
+
+  <section class="rail-wrap" aria-label="学期校历">
+    <div class="rail-head">
+      <b>学期校历</b>
+      <div class="rail-legend">
+        <span><i style="background:var(--rail-base)"></i>教学周</span>
+        <span><i style="background:var(--rail-event)"></i>学校安排</span>
+        <span><i style="background:var(--holiday)"></i>放假</span>
+        <span><i style="background:var(--exam-solid)"></i>考试</span>
+      </div>
+    </div>
+    <div class="rail-scroll" id="rail-scroll">
+      <div class="rail-inner" id="rail-inner">
+        <div class="rail-flags" id="rail-flags"></div>
+        <div class="rail-track" id="rail-track"></div>
+        <div class="rail-axis" id="rail-axis"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="keydates" id="keydates"></div>
 </header>
 
-<nav role="tablist">
-  <button class="tab" role="tab" aria-selected="true"  data-p="week">📅 周课表</button>
-  <button class="tab" role="tab" aria-selected="false" data-p="month">🗓️ 月历</button>
-  <button class="tab" role="tab" aria-selected="false" data-p="courses">📚 课程清单</button>
-  <button class="tab" role="tab" aria-selected="false" data-p="info">ℹ️ 说明</button>
+<nav class="nav" aria-label="视图切换">
+  <div class="nav-in" id="nav-in">
+    <span class="nav-brand">2623606 · 课表</span>
+    <div class="tabs" role="tablist" aria-label="课表视图">
+      <button class="tab" role="tab" id="tab-week"    aria-controls="p-week"    aria-selected="true"  data-p="week">周课表</button>
+      <button class="tab" role="tab" id="tab-month"   aria-controls="p-month"   aria-selected="false" data-p="month">月历</button>
+      <button class="tab" role="tab" id="tab-courses" aria-controls="p-courses" aria-selected="false" data-p="courses">课程清单</button>
+      <button class="tab" role="tab" id="tab-info"    aria-controls="p-info"    aria-selected="false" data-p="info">说明</button>
+    </div>
+    <span class="nav-term">2026 秋</span>
+  </div>
 </nav>
 
-<!-- ══════════ 周课表 ══════════ -->
-<section class="panel" id="p-week">
-  <div class="legend" id="legend"></div>
-  <div class="picker">
-    <label>选一周 →</label>
-    <div class="weeks" id="weeks"></div>
-  </div>
-  <div class="gridcard"><div class="grid" id="grid"></div></div>
-  <div class="weeknote" id="weeknote"></div>
-</section>
+<main>
+  <!-- ══════════ 周课表 ══════════ -->
+  <section class="panel" id="p-week" role="tabpanel" aria-labelledby="tab-week">
+    <div class="weekbar" id="weekbar">
+      <div class="wb-in">
+        <button class="wbtn nowbtn" id="nowbtn" type="button">回到本周</button>
+        <button class="wb-arrow" id="prevw" type="button" aria-label="上一周">‹</button>
+        <div class="weeks" id="weeks" role="group" aria-label="选择教学周"></div>
+        <button class="wb-arrow" id="nextw" type="button" aria-label="下一周">›</button>
+      </div>
+    </div>
+    <div id="weekhead"></div>
+    <div class="legend" id="legend"></div>
+    <div class="tt-card"><div class="tt" id="grid"></div></div>
+    <div class="agenda" id="agenda"></div>
+  </section>
 
-<!-- ══════════ 月历 ══════════ -->
-<section class="panel" id="p-month" hidden>
-  <div class="legend" id="legend2"></div>
-  <div class="months" id="months"></div>
-</section>
+  <!-- ══════════ 月历 ══════════ -->
+  <section class="panel" id="p-month" role="tabpanel" aria-labelledby="tab-month" hidden>
+    <div class="cal" id="months"></div>
+  </section>
 
-<!-- ══════════ 课程清单 ══════════ -->
-<section class="panel" id="p-courses" hidden>
-  <div class="courses"><table>
-    <thead><tr><th>课程</th><th>类型</th><th>教师</th><th>学分</th><th>学时</th><th>上课时间</th></tr></thead>
-    <tbody id="ctbody"></tbody>
-  </table></div>
-  <h2>讲座型课程（时间另行通知）</h2>
-  <div class="note">
-    <dl class="kv" id="talks"></dl>
-  </div>
-  <h2>数学专业导论 · 2026 年排期（南昌 · 中外合作 · 第 6—13 周）</h2>
-  <div class="note" style="margin-bottom:10px">
-    全部在 <b>周二</b>，地点均为 <b>3-310</b>。钟点：5–6 节 14:00–15:40 · 7–8 节 16:00–17:40 · 9–10 节 19:00–20:40。<br>
-    <b>这 8 场已并入「周课表」与「月历」</b>——翻到对应周次的周二格子会出现「导论 · 3-310」。<br>
-    来源：任课老师发的《2026年数学专业导论安排表（6-13周）》（2026-10-13 收到）。
-    <span style="color:var(--warn)">注意：标注处为需要向老师核实的点，本表不代替老师通知。</span>
-  </div>
-  <div class="courses"><table>
-    <thead><tr><th>日期</th><th>周次</th><th>节次</th><th>时间</th><th>主讲</th><th>选题</th><th>地点</th></tr></thead>
-    <tbody id="tstbody"></tbody>
-  </table></div>
-  <h2>调课 / 补课</h2>
-  <div class="note">
-    <ul id="mklist"></ul>
-  </div>
-</section>
+  <!-- ══════════ 课程清单 ══════════ -->
+  <section class="panel" id="p-courses" role="tabpanel" aria-labelledby="tab-courses" hidden>
+    <h2 class="sec-t">课程<small>共 10 门 · 点击课表里的格子可查看完整课程名</small></h2>
+    <div class="course-cols" id="course-list"></div>
 
-<!-- ══════════ 说明 ══════════ -->
-<section class="panel" id="p-info" hidden>
-  <div class="note">
-    <h2 style="margin-top:0">几点说明</h2>
-    <ul>
-      <li><b>第 1—4 周没有课</b>：9/5—6 新生报到，<b>9/7—15 新生入学教育和体检</b>，9/16—30 军训，10/1—7 国庆。<b>正式上课从 10 月 8 日（第 5 周）开始</b>。</li>
-      <li>依据《东华理工大学 2026—2027 学年第一学期校历》：教学周数 <b>18 周</b>；期末考试周 2027/1/11—22；1/23 放寒假（至 2/26，共五周）。</li>
-      <li>9 月 10 日为教师节（不放假，仅标注）。</li>
-      <li>节假日调休以<b>国务院公布时间</b>为准——校历原文即如此注明。</li>
-      <li><b>不是每天早八</b>：1-2 节的课只在部分周次开设。用「周课表」标签选具体周次就能看到当周真实时间。</li>
-      <li><b>周末有课的周</b>：第 9 周周六「集合、函数、实数」；第 11 周周六、<b>第 13 周周六和周日</b>、第 14 周周六「几何1」。<b>第 13 周的周日（12/6）标了待确认</b>，理由见下面「联合项目外教课」一条。</li>
-      <li><b>10 月 10 日（周六）补第 5 周周三的课</b>：10/5—10/7 在国庆假期里，第 5 周的周一到周三三天课都被冲掉，学校用 10/10（周六）把「周三」那天补回来。在「周课表」里选到 <b>W5</b>，周六那一列会标「补课」并按周三的课表显示。来源：任课老师通知（2026-10-04）。</li>
-      <li><b>第 5 周周一、周二不补课</b>：10/5、10/6 也在国庆假期里，这两天的课（周一：雅思 / 体育 / 数分；周二：数分）<b>不作补排</b> —— 本次补课只有 10/10 这一天（2026-10-05 确认）。</li>
-      <li><b>大学体育Ⅰ 是板块课</b>：原件把它排在 <b>周一 5–6 节（14:00–15:40）</b>，本表按此位置显示、周次暂按第 5–18 周；<b>场地与最终项目以体育部通知为准</b>（原件未给场地与周次）。</li>
-      <li><b>红色文化 / 国家安全教育</b> 是讲座型课程，安排在对应周内、具体时间另行通知；<b>数学专业导论</b> 的排期已确定并<b>已并入周课表与月历</b> —— 第 6—13 周<b>每周二</b>共 8 场、地点 <b>3-310</b>（周二格子里的「导论」），明细见「课程清单」页的排期表（来源：任课老师 2026-10-13 发的安排表）。</li>
-      <li><b>元旦</b>：校历原文只写了 <b>2027 年 1 月 1 日（周五）</b> 这一天，所以本表也只标这一天；<b>连休怎么排以国务院公布为准</b>。其余节假日（中秋 / 国庆 / 期末周 / 寒假）均照校历原文。</li>
-      <li><b>10/21—23 校运动会</b>：校历原文第三条（2026 年 10 月 21-23 日 校运动会）；<b>这三天没有课程</b>，本表只标出该活动、不排课。</li>
-      <li><b>联合项目那份课表排的是「几何实验课」</b>：依据《联合项目秋季学期课程表（数学与应用数学专业）》中文版 <b>20261008</b>。任课老师 2026-11-07 明确：<b>「这个是后续几何实验课程的安排，原几何1理论课沿用课表的上课地址」</b>。所以本页是这么处理的 —— <b>理论课一个字没动</b>（<b>阶16 / 3-608 / 3-508 / 3-104</b> 那几个格子，教室照旧），<b>只把实验课补进来</b>（教室是 <b>3-316 / 3-317 / 3-118 / 718</b>，都带「·实验1班」）。<b>怎么分：不带「实验1班」的是理论课，带的是实验课。</b></li>
-      <li><b>「几何1」实验课只排实验1班</b>：原件同时给了 1 班 / 2 班两套格子、教室各不相同。此前（2026-11-07）因为班别不确定，两套都排了；<b>2026-11-16 已确认「我们是实验一班」</b>，所以<b>实验2班的格子已全部删掉</b>，本页只显示实验1班（如「3-316·实验1班」）。<b>如果班别又变了</b>，把带「·实验1班」的那些行换成 2 班对应行即可（原件两班教室不同）。</li>
-      <li><b>外教按周次标出</b>（格子底部那行小字，窄屏会自动隐藏；全名见「课程清单」）：集合、函数、实数 = <b>Richard Grunwald</b>（第 9—11 周）；几何1 = <b>Eszter Herendiné Kónya</b>（第 11—12 周，及第 13 周周一、周二）→ <b>Andras Pongracz</b>（第 13 周周三 12/2 起至第 14 周）。中方教师<b>王文雅</b>保留在「课程清单」，没有删。<b>理论课到底谁上、有没有换人，以老师和班群通知为准。</b></li>
-      <li><b>第 13 周周日（12/6）标「待确认」</b>：原件第 13 周表头写「11月30日-12月2日」，网格却一直排到周六 12.5 和周日 12.6；而周日那格与周六<b>完全重复</b>（实验1班、同教室 3-316），也可能是复制粘贴多出来的一行。<b>先按原件排上并标了待确认</b> —— 别拿 12/6 安排事情，等老师或班群口径。</li>
-      <li><b>「学时」列仍是教务处的口径</b>：「几何1」28 学时、「集合、函数、实数」28 学时，那是<b>教务处原件声明的课程学时</b>；本页网格现在还含着外教的实验课，<b>两者不是同一笔账</b>，所以网格排出来的课时会多于 28 —— 不是漏算，也不是重复。</li>
-    </ul>
-  </div>
-  <h2>教学周 ↔ 日期速查</h2>
-  <div class="courses"><table>
-    <thead><tr><th>周次</th><th>起</th><th>止</th><th>备注</th></tr></thead>
-    <tbody id="wtbody"></tbody>
-  </table></div>
-  <h2>数据来源</h2>
-  <div class="note">
-    教务处课表（班级课表2026.9.pdf，打印时间 2026-09-08）+ 校历 +
-    <b>《联合项目秋季学期课程表（数学与应用数学专业）》中文版 20261008</b>（第 9—14 周的外教与实验分班，2026-11-07 并入）。<br>
-    本页为<b>本地生成的静态文件</b>，不依赖网络；课表如有调整，以教务处最新通知为准。
-  </div>
-</section>
+    <h2 class="sec-t">讲座型课程</h2>
+    <div class="note">
+      <dl class="talks" id="talks"></dl>
+    </div>
+
+    <h2 class="sec-t">数学专业导论<small>2026 年排期 · 南昌 · 中外合作 · 第 6—13 周</small></h2>
+    <div class="note" style="margin-bottom:12px">
+      <p>全部在 <b>周二</b>，地点均为 <b>3-310</b>。钟点：5–6 节 14:00–15:40，7–8 节 16:00–17:40，9–10 节 19:00–20:40。</p>
+      <p><b>这 8 场已并入「周课表」与「月历」</b>——翻到对应周次的周二格子会出现「导论 · 3-310」。来源：任课老师发的《2026年数学专业导论安排表（6-13周）》（2026-10-13 收到）。</p>
+      <p>注意：标注处为需要向老师核实的点，本表不代替老师通知。</p>
+    </div>
+    <div class="table-card"><table>
+      <thead><tr><th>日期</th><th>周次</th><th>节次</th><th>时间</th><th>主讲</th><th>选题</th><th>地点</th></tr></thead>
+      <tbody id="tstbody"></tbody>
+    </table></div>
+
+    <h2 class="sec-t">调课 / 补课</h2>
+    <div class="note">
+      <ul class="plainlist" id="mklist"></ul>
+    </div>
+  </section>
+
+  <!-- ══════════ 说明 ══════════ -->
+  <section class="panel" id="p-info" role="tabpanel" aria-labelledby="tab-info" hidden>
+    <div class="info-cols">
+      <div class="prose">
+        <div class="note">
+          <h2>考试安排</h2>
+          <ul>
+            <li><b>外教数学考试：2026 年 12 月 29 日（周二，第 17 周）。</b>时间、地点待老师通知。</li>
+            <li><b>期末考试：2027 年 1 月 11 日 — 17 日。</b>校历原文的期末考试周是 1/11—22，本班考试安排在 1 月 11—17 日（2026-12-20 告知）。</li>
+            <li>1 月 23 日放寒假。</li>
+          </ul>
+        </div>
+
+        <div class="note">
+          <h3>校历与放假</h3>
+          <ul>
+            <li><b>第 1—4 周没有课</b>：9/5—6 新生报到，9/7—15 新生入学教育和体检，9/16—30 军训，10/1—7 国庆。<b>正式上课从 10 月 8 日（第 5 周）开始</b>。</li>
+            <li>依据《东华理工大学 2026—2027 学年第一学期校历》：教学周数 <b>18 周</b>；期末考试周 2027/1/11—22；1/23 放寒假（至 2/26，共五周）。</li>
+            <li>9 月 10 日为教师节（不放假，仅标注）。节假日调休以<b>国务院公布时间</b>为准——校历原文即如此注明。</li>
+            <li><b>元旦</b>：校历原文只写了 2027 年 1 月 1 日（周五）这一天，所以本表也只标这一天；连休怎么排以国务院公布为准。</li>
+            <li><b>10/21—23 校运动会</b>：校历原文第三条（2026 年 10 月 21-23 日 校运动会）；<b>这三天没有课程</b>，本表只标出该活动、不排课。</li>
+          </ul>
+        </div>
+
+        <div class="note">
+          <h3>调课与特殊安排</h3>
+          <ul>
+            <li><b>10 月 10 日（周六）补第 5 周周三的课</b>：10/5—10/7 在国庆假期里，第 5 周的周一到周三三天课都被冲掉，学校用 10/10（周六）把「周三」那天补回来。在「周课表」里选到 <b>W5</b>，周六那一列会标「补课」并按周三的课表显示。来源：任课老师通知（2026-10-04）。</li>
+            <li><b>第 5 周周一、周二不补课</b>：10/5、10/6 也在国庆假期里，这两天的课（周一：雅思 / 体育 / 数分；周二：数分）<b>不作补排</b>——本次补课只有 10/10 这一天（2026-10-05 确认）。</li>
+            <li><b>大学体育Ⅰ 是板块课</b>：原件把它排在 <b>周一 5–6 节（14:00–15:40）</b>，本表按此位置显示、周次暂按第 5–18 周；<b>场地与最终项目以体育部通知为准</b>（原件未给场地与周次）。</li>
+            <li><b>红色文化 / 国家安全教育</b>是讲座型课程，安排在对应周内、具体时间另行通知。<b>数学专业导论</b>的排期已确定并<b>已并入周课表与月历</b>——第 6—13 周<b>每周二</b>共 8 场、地点 <b>3-310</b>（周二格子里的「导论」），明细见「课程清单」页的排期表（来源：任课老师 2026-10-13 发的安排表）。</li>
+          </ul>
+        </div>
+
+        <div class="note">
+          <h3>上课节奏</h3>
+          <ul>
+            <li><b>不是每天早八</b>：1-2 节的课只在部分周次开设。用「周课表」标签选具体周次就能看到当周真实时间。</li>
+            <li><b>周末有课的周</b>：第 9 周周六「集合、函数、实数」；第 11 周周六、<b>第 13 周周六和周日</b>、第 14 周周六「几何1」。<b>第 13 周的周日（12/6）标了待确认</b>，理由见下面一条。</li>
+          </ul>
+        </div>
+
+        <div class="note">
+          <h3>外教与几何实验课</h3>
+          <ul>
+            <li><b>联合项目那份课表排的是「几何实验课」</b>：依据《联合项目秋季学期课程表（数学与应用数学专业）》中文版 <b>20261008</b>。任课老师 2026-11-07 明确：<b>「这个是后续几何实验课程的安排，原几何1理论课沿用课表的上课地址」</b>。所以本页<b>理论课一个字没动</b>（<b>阶16 / 3-608 / 3-508 / 3-104</b> 那几个格子，教室照旧），<b>只把实验课补进来</b>（教室是 <b>3-316 / 3-317 / 3-118 / 718</b>，都带「·实验1班」）。<b>不带「实验1班」的是理论课，带的是实验课。</b></li>
+            <li><b>「几何1」实验课只排实验1班</b>：原件同时给了 1 班 / 2 班两套格子、教室各不相同。此前（2026-11-07）因为班别不确定，两套都排了；<b>2026-11-16 已确认「我们是实验一班」</b>，所以<b>实验2班的格子已全部删掉</b>，本页只显示实验1班（如「3-316·实验1班」）。<b>如果班别又变了</b>，把带「·实验1班」的那些行换成 2 班对应行即可（原件两班教室不同）。</li>
+            <li><b>外教按周次标出</b>（格子底部那行小字，窄屏会自动隐藏；全名见「课程清单」）：集合、函数、实数 = <b>Richard Grunwald</b>（第 9—11 周）；几何1 = <b>Eszter Herendiné Kónya</b>（第 11—12 周，及第 13 周周一、周二）→ <b>Andras Pongracz</b>（第 13 周周三 12/2 起至第 14 周）。中方教师<b>王文雅</b>保留在「课程清单」，没有删。<b>理论课到底谁上、有没有换人，以老师和班群通知为准。</b></li>
+            <li><b>第 13 周周日（12/6）标「待确认」</b>：原件第 13 周表头写「11月30日-12月2日」，网格却一直排到周六 12.5 和周日 12.6；而周日那格与周六<b>完全重复</b>（实验1班、同教室 3-316），也可能是复制粘贴多出来的一行。<b>先按原件排上并标了待确认</b>——别拿 12/6 安排事情，等老师或班群口径。</li>
+            <li><b>「学时」列仍是教务处的口径</b>：「几何1」28 学时、「集合、函数、实数」28 学时，那是<b>教务处原件声明的课程学时</b>；本页网格现在还含着外教的实验课，<b>两者不是同一笔账</b>，所以网格排出来的课时会多于 28——不是漏算，也不是重复。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="note">
+          <h3>教学周速查</h3>
+          <div class="table-card" style="border:0;border-radius:10px;margin-top:4px"><table>
+            <thead><tr><th>周次</th><th>起</th><th>止</th><th>备注</th></tr></thead>
+            <tbody id="wtbody"></tbody>
+          </table></div>
+        </div>
+        <div class="note">
+          <h3>数据来源</h3>
+          <p>教务处课表（班级课表 2026.9.pdf，打印时间 2026-09-08）+ 校历 + <b>《联合项目秋季学期课程表（数学与应用数学专业）》中文版 20261008</b>（第 9—14 周的外教与实验分班，2026-11-07 并入）+ 考试安排（2026-12-20 告知）。</p>
+          <p>本页为<b>本地生成的静态文件</b>，不依赖网络；课表如有调整，以教务处最新通知为准。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
 <footer>
-  <span>2623606 班 · 2026—2027 学年第 1 学期</span>
+  <span>2623606 班　2026—2027 学年第 1 学期</span>
   <span id="built"></span>
 </footer>
 
@@ -459,7 +724,7 @@ const RULES = [
   { d:6, s:'1-2',  c:'几何1',            w:[14], r:'3-118·实验1班',      tc:'Andras Pongracz' },
 ];
 
-/* 特殊日期
+/* 特殊日期（校历里的非教学安排）
    依据《东华理工大学 2026—2027 学年第一学期校历》原文：
    一、老生 9/3-4 报到注册，9/7 上课
    二、9/5-6 南昌校区新生报到，9/7-15 南昌校区新生入学教育和体检；9/16-30 所有新生军训，10/8 上课
@@ -467,14 +732,15 @@ const RULES = [
    六、本学期教学周数 18 周  七、寒假 2027/1/23—2/26（共五周）  注：调休以国务院公布时间为准
 
    ⚠️ 事件的含义（2026-10-19 定稿）：**列在这里的日子一律当天整段无课**
-   （报到 / 入学教育 / 军训 / 中秋 / 国庆 / 校运动会 / 元旦 / 期末周 / 寒假），
+   （报到 / 入学教育 / 军训 / 中秋 / 国庆 / 校运动会 / 元旦 / 寒假），
    判断"这天有没有课"统一走 suppressingEvents，不要各自另写一套。
    · 校运动会：校历第三条只写「2026 年 10 月 21-23 日 校运动会」、**没有写停课**；
      教务处《班级课表2026.9.pdf》（打印时间 2026-09-08）第 7 周也照常列了这三天的课
      （周三 3 门 / 周四 1 门 / 周五 2 门，共 12 节）。但**本人 2026-10-19 确认：
      本周运动会期间实际没有课程** → 按「当天无课」处理（由事件冲掉，RULES 保持与
      教务处原件一致、不删周次，与国庆冲掉第 5 周周一~周三同一种处理方式）。
-   · note:true ＝在本周小结与教学周速查里单独点出这个活动（目前只有校运动会用）。 */
+   · note:true ＝在本周小结与教学周速查里单独点出这个活动（目前只有校运动会用）。
+   · 期末考试（1/11—17）单独放在 EXAMS 里：它超出 18 个教学周，不影响 RULES。 */
 const EVENTS = [
   { from:'2026-09-05', to:'2026-09-06', label:'新生报到',       type:'misc' },
   { from:'2026-09-07', to:'2026-09-15', label:'入学教育·体检',  type:'misc' },
@@ -483,8 +749,16 @@ const EVENTS = [
   { from:'2026-10-01', to:'2026-10-07', label:'国庆节',         type:'holiday' },
   { from:'2026-10-21', to:'2026-10-23', label:'校运动会',       type:'misc', note:true },
   { from:'2027-01-01', to:'2027-01-01', label:'元旦',           type:'holiday' },
-  { from:'2027-01-11', to:'2027-01-22', label:'期末考试周',     type:'misc' },
+  { from:'2027-01-18', to:'2027-01-22', label:'期末周（校历）', type:'misc' },
   { from:'2027-01-23', to:'2027-01-23', label:'放寒假',         type:'holiday' },
+];
+
+/* 考试安排（2026-12-20 本人告知）
+   · 外教数学考试：2026-12-29（周二，第 17 周），时间地点待通知 → 只标注，不冲掉当天其他课；
+   · 期末考试：2027-01-11 — 17（校历期末考试周 1/11—22，本班安排在 1/11—17）。 */
+const EXAMS = [
+  { label:'外教数学考试', date:'2026-12-29', note:'时间、地点待老师通知' },
+  { label:'期末考试',     from:'2027-01-11', to:'2027-01-17', note:'校历期末考试周至 1 月 22 日' },
 ];
 
 /* 调课 / 补课（单日特殊安排，优先级高于常规排课与节假日）
@@ -517,6 +791,9 @@ const pad = n => String(n).padStart(2,'0');
 const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const dayOnly = d => new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const addDays = (d,n) => { const x=new Date(d); x.setDate(x.getDate()+n); return x; };
+function parseISO(s){ const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); }
+function dowOf(d){ return d.getDay() === 0 ? 7 : d.getDay(); }
+const dowName = d => DOW[dowOf(d)-1];
 
 /* 某天属于第几教学周（1..18），不在学期内返回 null */
 function weekOf(date){
@@ -544,6 +821,15 @@ function eventOf(date){ return eventsOf(date)[0] || null; }
 function suppressingEvents(date){ return eventsOf(date); }
 function notedEvents(date){ return eventsOf(date).filter(e => e.note); }
 
+/* 某天命中的考试（单日或区间） */
+function examsOn(date){
+  const s = iso(date);
+  return EXAMS.filter(x => x.date ? x.date === s : (s >= x.from && s <= x.to));
+}
+function examsInRange(from, to){
+  return EXAMS.filter(x => x.date ? (x.date >= from && x.date <= to) : !(x.to < from || x.from > to));
+}
+
 /* 某天某节的课（考虑跨节次 span）
    · 补课日（MAKEUPS）优先：按 followsW / followsD 指定的那一周那一天的课表上课；
    · 其余日子：节假日一律无课，星期与周次按当天算。 */
@@ -552,7 +838,7 @@ function coursesAt(date, slotKey){
   if (!mk && suppressingEvents(date).length) return [];
   const w = mk ? mk.followsW : weekOf(date);
   if (w === null) return [];
-  const dow = mk ? mk.followsD : (date.getDay() === 0 ? 7 : date.getDay());
+  const dow = mk ? mk.followsD : dowOf(date);
   const out = [];
   for (const r of RULES){
     if (r.d !== dow) continue;
@@ -563,191 +849,6 @@ function coursesAt(date, slotKey){
     if (b1 >= a1 && b1 <= a2) out.push(r);
   }
   return out;
-}
-
-/* ══════════════════════════════════════════════════════════════
-   图例
-   ══════════════════════════════════════════════════════════════ */
-function renderLegend(el){
-  el.innerHTML = Object.entries(TYPES).map(([k,v]) =>
-    `<span class="lg"><i class="dot" style="background:var(--${v.c})"></i>${v.label}</span>`
-  ).join('') + `<span class="lg"><i class="dot" style="background:var(--warn)"></i>节假日</span>`
-              + `<span class="lg"><i class="dot" style="background:var(--ink3)"></i>报到 / 军训 / 活动</span>`;
-}
-renderLegend(document.getElementById('legend'));
-renderLegend(document.getElementById('legend2'));
-
-/* ══════════════════════════════════════════════════════════════
-   周课表
-   ══════════════════════════════════════════════════════════════ */
-/* 默认停留周 —— 2026-09-10 本人要求：停在「当周」
-   规则：只要今天落在学期内（W1–W18），就停在当周，哪怕当周没课
-   （军训 / 国庆 / 入学教育周会显示"无课"，这是事实，不再自动跳走）；
-   只有在今天还没开学（今天早于 9/7）时，才回退到第一个有课的周，免得一开就是空白。 */
-const todayWeek = weekOf(new Date());
-let curWeek = (function(){
-  if (todayWeek !== null) return todayWeek;
-  for (let w = 1; w <= TERM.weeks; w++) if (countWeek(w).slots > 0) return w;
-  return 1;
-})();
-
-const weeksEl = document.getElementById('weeks');
-weeksEl.innerHTML = `<button class="wbtn nowbtn" id="nowbtn" type="button">回到本周</button>`
-  + Array.from({length:TERM.weeks},(_,i)=>{
-      const w = i+1, s = weekStart(w);
-      return `<button class="wbtn" data-w="${w}" aria-pressed="${w===curWeek}">W${w}<span class="n">${s.getMonth()+1}/${s.getDate()}</span></button>`;
-    }).join('');
-weeksEl.addEventListener('click', e=>{
-  const b = e.target.closest('.wbtn');
-  /* ⚠️ 2026-10-05 修（本人报的 bug）：「回到本周」按钮本身就是 `.wbtn`、又在这个容器里，
-     点它会先跑自己的监听器、再冒泡到这里的**事件委托**。它没有 `data-w`，
-     `+undefined` = NaN 会把刚设好的 curWeek 覆盖成 NaN → 整页变成「第 NaN 周」。
-     所以这里必须要求 data-w 存在（没有 data-w 的 .wbtn 一律不归委托管）。 */
-  if (!b || !b.dataset.w) return;
-  curWeek = +b.dataset.w;
-  weeksEl.querySelectorAll('.wbtn').forEach(x=>x.setAttribute('aria-pressed', x.dataset.w===String(curWeek)));
-  renderGrid();
-  b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
-});
-
-/* 「回到本周」—— 2026-09-10 新增：翻周之后一键跳回当周 */
-const nowBtn = document.getElementById('nowbtn');
-if (nowBtn){
-  if (todayWeek === null){ nowBtn.hidden = true; }
-  else {
-    nowBtn.addEventListener('click', ()=>{
-      curWeek = todayWeek;
-      weeksEl.querySelectorAll('.wbtn').forEach(x=>x.setAttribute('aria-pressed', x.dataset.w===String(curWeek)));
-      renderGrid();
-      const t = weeksEl.querySelector(`.wbtn[data-w="${curWeek}"]`);
-      if (t) t.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
-    });
-  }
-}
-
-/* 2026-11-16 修（本人报的 bug）：开页虽然停在当周，但顶上那排周数卡片还停在 W1，
-   要手动横划过去才看得到高亮的那张。这里把当前周那张卡滚到选择器中间。
-   · 面板隐藏时量不到位置（clientWidth=0），直接返回，等切回「周课表」再滚；
-   · 用 getBoundingClientRect 算相对位移，不用 offsetLeft —— 后者依赖 offsetParent，不可靠。 */
-function scrollWeeksToCur(behavior){
-  if (!weeksEl.clientWidth) return;
-  const t = weeksEl.querySelector(`.wbtn[data-w="${curWeek}"]`);
-  if (!t) return;
-  const wr = weeksEl.getBoundingClientRect(), tr = t.getBoundingClientRect();
-  const delta = (tr.left - wr.left) - (weeksEl.clientWidth - tr.width)/2;
-  weeksEl.scrollTo({ left: Math.max(0, weeksEl.scrollLeft + delta), behavior: behavior || 'auto' });
-}
-
-const gridEl = document.getElementById('grid');
-
-function cellContent(date, slotKey){
-  const mk = makeupOf(date);
-  const evs = mk ? [] : suppressingEvents(date);   // 补课日优先：那天照补课表上课，不显示节假日
-  if (evs.length){
-    if (slotKey !== '1-2') return '';   // 标签只在第一大节显示一次，其余行靠底色表达，避免一列重复五遍
-    return evs.map(ev=>`<div class="ev t-rest"><b>${ev.label}</b></div>`).join('');
-  }
-  const w = weekOf(date);
-  if (w === null) return '<div class="empty">—</div>';
-  const cs = coursesAt(date, slotKey);
-  let head = '';
-  if (mk && slotKey === '1-2') head += `<div class="ev t-makeup"><b>补课</b><span class="m">${mk.label}</span></div>`;
-  if (!cs.length) return head || '<div class="empty">—</div>';
-  return head + cs.map(r=>{
-    const m = COURSES[r.c] || {t:r.t||'talk', short:r.short||r.c};
-    /* `tc` ＝ 该时段的授课外教（2026-11-07 新增，联合项目按周次换人）；
-       用现成的 `.r` 次级行，窄屏自动隐藏，不另加样式。 */
-    return `<div class="ev t-${m.t}"><b>${m.short||r.c}</b><span class="m">${r.r}</span>${r.tc?`<span class="r">外教 ${tShort(r.tc)}</span>`:''}</div>`;
-  }).join('');
-}
-
-function renderGrid(){
-  /* 兜底闸门：curWeek 只允许是 1..18 的整数。任何原因让它变成 NaN / 越界，
-     一律拉回本周（todayWeek 为空时回退到 W1），而不是把整页渲染成「NaN 月 NaN 日」。 */
-  if (!Number.isInteger(curWeek) || curWeek < 1 || curWeek > TERM.weeks){
-    curWeek = todayWeek || 1;
-  }
-  const ws = weekStart(curWeek);
-  let html = '<div class="gh" style="background:var(--line2)">节次</div>';
-  for (let i=0;i<7;i++){
-    const d = addDays(ws,i);
-    const mk = makeupOf(d);
-    let cls = i>=5 ? 'gh we' : 'gh';
-    if (mk) cls += ' mk';
-    html += `<div class="${cls}">${DOW[i]}<br><span style="font-weight:500;font-size:11px;opacity:.72">${d.getMonth()+1}/${d.getDate()}</span>${mk?'<span class="mkb">补课</span>':''}</div>`;
-  }
-  for (const s of SLOTS){
-    html += `<div class="gt"><b>${s.name}</b>${s.time.replace('–','<br>')}</div>`;
-    for (let i=0;i<7;i++){
-      const d = addDays(ws,i);
-      const mk = makeupOf(d);
-      let extra = (d.getDay()===0) ? ' dim' : '';
-      if (!mk && suppressingEvents(d).length) extra += ' ev-day';
-      if (mk) extra += ' mk-day';
-      html += `<div class="gc${extra}">${cellContent(d,s.k)}</div>`;
-    }
-  }
-  gridEl.innerHTML = html;
-
-  // 本周小结
-  const total = countWeek(curWeek);
-  const s = weekStart(curWeek), e = addDays(s,6);
-  let note = `<b>第 ${curWeek} 周</b>（${s.getMonth()+1} 月 ${s.getDate()} 日 — ${e.getMonth()+1} 月 ${e.getDate()} 日）`;
-  if (total.slots === 0){
-    const ev = eventOf(s) || eventOf(addDays(s,3));
-    note += ev ? ` —— 本周为「${ev.label}」，无正式课程。` : ' —— 本周无课。';
-    // 当周无课时，补一行"距开课还有几天"（只在当周显示，翻别的周时不打扰）
-    if (curWeek === todayWeek){
-      const FIRST_CLASS_DAY = new Date(2026,9,8);   // 10/8 首次上课，依据校历原文
-      const days = Math.round((dayOnly(FIRST_CLASS_DAY) - dayOnly(new Date()))/86400000);
-      const md = `${FIRST_CLASS_DAY.getMonth()+1}/${FIRST_CLASS_DAY.getDate()}`;
-      note += days > 0
-        ? ` 👉 <b>距离开课还有 ${days} 天</b>（${md} 周四 · 数学分析 08:00 / 3-411）。`
-        : days === 0
-          ? ' 👉 <b>今天就是开课日</b>，别迟到。'
-          : ' 👉 开课日已过。';
-    }
-  } else {
-    note += ` —— 共 <b>${total.slots} 节</b>课`;
-    if (total.early) note += `，其中 <b>${total.early} 天早八</b>`;
-    note += '。';
-  }
-  /* 本周外教授课（2026-11-07 新增）：从 RULES 的 tc 字段现算，不另存一份数据。
-     联合项目的外教是按周次换人的，一眼能看出"这周是谁上"。 */
-  const tmap = new Map();
-  for (const r of RULES){
-    if (!r.tc || !r.w.includes(curWeek)) continue;
-    if (!tmap.has(r.c)) tmap.set(r.c, []);
-    if (!tmap.get(r.c).includes(r.tc)) tmap.get(r.c).push(r.tc);
-  }
-  if (tmap.size){
-    note += '<div class="mkline">🎓 外教授课：' + [...tmap].map(([c,ns])=>
-      `<b>${(COURSES[c]||{}).short||c}</b> ${ns.join(' / ')}`).join('　·　')
-      + '　<span style="opacity:.8">（按周次换人，明细见「课程清单」）</span></div>';
-  }
-  // 本周若有补课日，单独标出来
-  const mks = [];
-  for (let i=0;i<7;i++){ const d = addDays(s,i); const mk = makeupOf(d); if (mk) mks.push([d,mk]); }
-  if (mks.length){
-    note += '<div class="mkline">📌 ' + mks.map(([d,mk])=>{
-      const dw = DOW[d.getDay()===0 ? 6 : d.getDay()-1];
-      const fm = +mk.from.slice(5,7), fd = +mk.from.slice(8,10);
-      return `<b>${d.getMonth()+1} 月 ${d.getDate()} 日（${dw}）</b>按「${mk.label}」上课`
-           + `<br><span style="opacity:.85">原定上课日 ${fm} 月 ${fd} 日（周三）在国庆假期里，这一天是把它补回来；来源：${mk.source}。</span>`;
-    }).join('<br>') + '</div>';
-  }
-  /* 本周若有需要单独点出的活动（校运动会），在本周小结里补一行（2026-10-19） */
-  const bds = [];
-  for (let i=0;i<7;i++){ const d = addDays(s,i); for (const ev of notedEvents(d)) bds.push([d,ev]); }
-  if (bds.length){
-    const f = bds[0][0], l = bds[bds.length-1][0];
-    const dwF = DOW[f.getDay()===0 ? 6 : f.getDay()-1], dwL = DOW[l.getDay()===0 ? 6 : l.getDay()-1];
-    const range = bds.length === 1
-      ? `${f.getMonth()+1} 月 ${f.getDate()} 日（${dwF}）`
-      : `${f.getMonth()+1} 月 ${f.getDate()} 日（${dwF}）— ${l.getMonth()+1} 月 ${l.getDate()} 日（${dwL}）`;
-    note += `<div class="mkline">🏃 <b>${bds[0][1].label}</b>：${range}，<b>没有课程</b></div>`;
-  }
-  document.getElementById('weeknote').innerHTML = note;
 }
 
 function countWeek(w){
@@ -764,78 +865,60 @@ function countWeek(w){
   }
   return { slots, early };
 }
-renderGrid();
-/* 首屏渲染完立刻把当前周卡片摆到选择器中间（瞬时，别做平滑动画，免得开页先看到 W1 再划过去） */
-scrollWeeksToCur();
-
-/* ══════════════════════════════════════════════════════════════
-   月历
-   ══════════════════════════════════════════════════════════════ */
-function renderMonths(){
-  const out = [];
-  const months = [[2026,8],[2026,9],[2026,10],[2026,11],[2027,0]]; // 9,10,11,12,1月
-  const today = iso(new Date());
-  for (const [y,m] of months){
-    const first = new Date(y,m,1);
-    const daysInMonth = new Date(y,m+1,0).getDate();
-    const lead = (first.getDay()+6)%7;                 // 周一为首列
-    const cells = [];
-    for (let i=0;i<lead;i++) cells.push(null);
-    for (let d=1;d<=daysInMonth;d++) cells.push(new Date(y,m,d));
-    while (cells.length % 7 !== 0) cells.push(null);
-
-    let body = '';
-    for (const d of cells){
-      if (!d){ body += '<div class="day out"></div>'; continue; }
-      const sup = suppressingEvents(d);
-      const w = weekOf(d);
-      const isToday = iso(d) === today;
-      let chips = '';
-      if (sup.length){
-        chips = sup.map(ev=>`<div class="chip c-${ev.type==='holiday'?'holiday':'misc'}">${ev.label}</div>`).join('');
-      } else if (w !== null){
-        const seen = new Set();
-        for (const s of SLOTS){
-          for (const r of coursesAt(d,s.k)){
-            /* 2026-11-07：把教室并进去重键。几何1 从第 11 周起实验课按教室分格（2026-11-16 起只排实验1班，
-               同一天仍可能有两格、教室不同）；只按 c+span 去重会把其中一格吞掉。 */
-            const key = r.c + r.span + r.r;
-            if (seen.has(key)) continue;
-            seen.add(key);
-            const meta = COURSES[r.c] || {t:r.t||'talk',short:r.short||r.c};
-            const span = r.span || r.s;
-            chips += `<div class="chip c-${meta.t}">${meta.short||r.c}<small>${startOf(span)} ${r.r}</small></div>`;
-          }
-        }
-      }
-      const rc = d.getDay()===0 ? ' out' : '';
-      body += `<div class="day${isToday?' today':''}${w===null?'':''}">
-        <div class="dn"><span>${d.getDate()}</span>${w?`<span class="wk">W${w}</span>`:''}</div>${chips}</div>`;
-    }
-
-    const noteList = [];
-    if (m===8) noteList.push('9/5—6 新生报到 · 9/7—15 入学教育和体检 · 9/16—30 军训');
-    if (m===9) noteList.push('10/8 正式上课 · <b>10/10（周六）补第 5 周周三的课</b> · 10/21—23 校运动会');
-    /* ⚠️ 2026-11-07 修旧账：原来这条挂在 m===11（12 月）上，但第 9、11 周的周六都在 11 月
-       （11/7、11/21）—— 提示挂错了月份卡。改挂 11 月，并给 12 月补上它自己该提示的那几周。 */
-    if (m===10) noteList.push('第 9、11 周周六有课（11/7 · 11/21）');
-    if (m===11) noteList.push('第 13 周周六、周日（12/5 · 12/6）与第 14 周周六（12/12）有课 · <b>12/6 待确认</b>');
-    if (m===0) noteList.push('1/1 元旦（周五；<b>连休安排以国务院公布为准</b>） · 1/11—22 期末复习考试 · 1/23 放假');
-
-    out.push(`<div class="month">
-      <div class="mhead"><b>${y} 年 ${m+1} 月</b><span>${daysInMonth} 天</span></div>
-      <div class="dow">${DOW_S.map(x=>`<div>${x}</div>`).join('')}</div>
-      <div class="days">${body}</div>
-      ${noteList.length?`<div class="mfoot">${noteList.map(n=>`<span>${n}</span>`).join('')}</div>`:''}
-    </div>`);
-  }
-  document.getElementById('months').innerHTML = out.join('');
+function daySlots(d){
+  let n = 0;
+  for (const s of SLOTS) if (coursesAt(d, s.k).length) n += 2;
+  return n;
 }
-renderMonths();
 
-/* ══════════════════════════════════════════════════════════════
-   课程清单
-   ══════════════════════════════════════════════════════════════ */
+/* 把一天拆成：全天事项（节假日 / 考试 / 补课）+ 跨行课程块 + 同格冲突簇 */
+function buildDay(date){
+  const mk = makeupOf(date);
+  const evs = mk ? [] : suppressingEvents(date);
+  const allday = [];
+  if (mk){
+    allday.push({ kind:'makeup', tag:'补课', title:`按第 ${mk.followsW} 周${DOW[mk.followsD-1]}课表`, sub:`${mk.date.slice(5,7)}/${mk.date.slice(8,10)} 原为假期` });
+  }
+  evs.forEach(ev => allday.push({
+    kind: ev.type === 'holiday' ? 'holiday' : 'event',
+    tag:  ev.type === 'holiday' ? '放假' : '安排',
+    title: ev.label,
+  }));
+  examsOn(date).forEach(ex => allday.push({
+    kind:'exam', tag:'考试', title: ex.label,
+    sub: ex.date ? (ex.note || '') : '',
+  }));
+
+  let blocks = [];
+  if (!evs.length || mk){
+    const seen = new Set();
+    for (const sl of SLOTS){
+      for (const r of coursesAt(date, sl.k)){
+        if (seen.has(r)) continue;
+        seen.add(r);
+        const span = r.span || r.s;
+        const [a,b] = span.split('-').map(Number);
+        const meta = COURSES[r.c] || {t:r.t||'talk', short:r.short||r.c};
+        blocks.push({ rule:r, meta, span, startRow:Math.ceil(a/2), endRow:Math.ceil(b/2) });
+      }
+    }
+  }
+  blocks.sort((x,y) => x.startRow - y.startRow || x.rule.d - y.rule.d || x.endRow - y.endRow);
+  /* 同一格里的多门课（如第 9 周周二 7-8 节 思修 + 导论）聚成一簇，竖向平分这一格 */
+  const clusters = [];
+  for (const b of blocks){
+    const last = clusters[clusters.length-1];
+    if (last && b.startRow <= last.endRow){
+      last.items.push(b);
+      last.endRow = Math.max(last.endRow, b.endRow);
+    } else {
+      clusters.push({ startRow:b.startRow, endRow:b.endRow, items:[b] });
+    }
+  }
+  return { date, mk, evs, allday, blocks, clusters };
+}
+
+/* 格式化教学周列表： [5,6,7] → "第 5–7 周" */
 function fmtWeeks(w){
   if (!w || !w.length) return '—';
   const s=[...w].sort((a,b)=>a-b), runs=[]; let a=s[0], p=s[0];
@@ -845,100 +928,704 @@ function fmtWeeks(w){
   }
   return '第 ' + runs.join('、') + ' 周';
 }
-const timesOf = c => RULES.filter(r=>r.c===c).map(r=>{
-  const span = r.span || r.s;
-  return `${DOW[r.d-1]} ${span}节 ${startOf(span)} ${r.r}（${fmtWeeks(r.w)}）${r.tc?` <span style="color:var(--ink3)">· 外教 ${r.tc}</span>`:''}`;
+
+/* 考试倒数 */
+function examCountdown(x){
+  const t = dayOnly(new Date());
+  if (x.date){
+    const d0 = parseISO(x.date);
+    const n = Math.round((d0 - t)/86400000);
+    if (n > 0) return { state:'upcoming', big:String(n), small:'天后' };
+    if (n === 0) return { state:'today', big:'今天', small:'' };
+    return { state:'past', big:'已结束', small:'' };
+  }
+  const a = parseISO(x.from), b = parseISO(x.to);
+  if (t < a){ const n = Math.round((a-t)/86400000); return { state:'upcoming', big:String(n), small:'天后' }; }
+  if (t <= b){ const n = Math.round((t-a)/86400000)+1; return { state:'today', big:`第 ${n} 天`, small:'进行中' }; }
+  return { state:'past', big:'已结束', small:'' };
+}
+
+/* ══════════════════════════════════════════════════════════════
+   初始化状态
+   ══════════════════════════════════════════════════════════════ */
+const todayWeek = weekOf(new Date());
+const weekStats = Array.from({length:TERM.weeks},(_,i)=>{
+  const w = i+1, s = weekStart(w);
+  return { w, s, e: addDays(s,6), ...countWeek(w) };
 });
 
-document.getElementById('ctbody').innerHTML = Object.entries(COURSES).map(([name,m])=>{
-  const tt = TYPES[m.t] || {label:'—',c:'talk'};
-  const ts = timesOf(name);
-  return `<tr>
-    <td class="cname">${m.short||name}<div style="font-weight:400;font-size:11.5px;color:var(--ink3);margin-top:2px">${name}</div></td>
-    <td><span class="pill" style="color:var(--${tt.c});border-color:color-mix(in srgb,var(--${tt.c}) 30%,transparent);background:var(--${tt.c}-bg)">${tt.label}</span></td>
-    <td>${m.teacher}${m.note?`<div style="font-size:11.5px;color:var(--ink3);margin-top:2px">${m.note}</div>`:''}</td>
-    <td class="tnum">${m.credit ?? '—'}</td>
-    <td class="tnum">${m.hours ?? '—'}</td>
-    <td style="font-size:12.5px;color:var(--ink2)">${ts.length?ts.map(t=>`<div>${t}</div>`).join(''):'<span style="color:var(--ink3)">以体育部通知为准</span>'}</td>
-  </tr>`;
-}).join('');
+/* 默认停在当周（规则沿用旧版：今天在学期内就停在当周，哪怕当周没课；
+   今天早于开学时才回退到第一个有课的周） */
+let curWeek = (function(){
+  if (todayWeek !== null) return todayWeek;
+  const hit = weekStats.find(x => x.slots > 0);
+  return hit ? hit.w : 1;
+})();
 
-document.getElementById('talks').innerHTML = TALKS.map(([n,w,d])=>
-  `<dt>${n}</dt><dd>${w} · <span style="color:var(--ink3)">${d}</span></dd>`).join('');
+/* ══════════════════════════════════════════════════════════════
+   页眉渲染：今天 / 学期校历轨 / 重要考试倒数
+   ══════════════════════════════════════════════════════════════ */
+function renderToday(){
+  const now = new Date(), d = dayOnly(now), w = weekOf(d);
+  const dow = dowName(d);
+  const exs = examsOn(d), evs = suppressingEvents(d);
+  let status;
+  if (exs.length) status = `<b>今天有考试</b>　${exs.map(x => x.label).join('、')}`;
+  else if (evs.length) status = `${evs.map(e => e.label).join('、')}　今天没有课`;
+  else {
+    let rows = 0, first = null;
+    for (const sl of SLOTS){
+      const cs = coursesAt(d, sl.k);
+      if (cs.length){ rows++; if (!first) first = { sl, r: cs[0] }; }
+    }
+    if (rows){
+      const m = COURSES[first.r.c] || { short:first.r.short || first.r.c };
+      const span = first.r.span || first.r.s;
+      status = `今天 ${rows*2} 节课　${startOf(span)} ${m.short} ${first.r.r}`;
+    } else if (w) status = '今天没有课';
+    else if (d < dayOnly(TERM.start)) status = '还没开学';
+    else status = '不在教学周内';
+  }
+  document.getElementById('today-card').innerHTML = `
+    <span class="t-k">今天 · ${dow}</span>
+    <span class="t-date">${d.getMonth()+1} 月 ${d.getDate()} 日${w ? `<small>第 ${w} 周</small>` : ''}</span>
+    <span class="t-meta">${status}</span>`;
+}
+
+function renderRail(){
+  const start = new Date(2026,8,5), end = new Date(2027,0,23);
+  const totalDays = Math.round((end - start)/86400000) + 1;
+  const todayS = iso(new Date());
+  const idxOf = s => Math.round((parseISO(s) - start)/86400000);
+  const pct = i => (i / totalDays * 100).toFixed(3) + '%';
+
+  let cells = '', flags = '', axis = '', markers = '', todayIdx = -1;
+  const monthMarks = [];
+
+  for (let i=0;i<totalDays;i++){
+    const d = addDays(start, i), s = iso(d), dow = dowOf(d);
+    const exs = examsOn(d), evs = suppressingEvents(d);
+    let kind, tip = `${d.getMonth()+1} 月 ${d.getDate()} 日 ${DOW[dow-1]}`;
+    if (exs.length){ kind = 'exam'; tip += `　${exs.map(x=>x.label).join('、')}`; }
+    else if (evs.length){
+      const e = evs[0];
+      kind = e.type === 'holiday' ? 'holiday' : 'event';
+      tip += `　${evs.map(x=>x.label).join('、')}　无课`;
+    } else {
+      kind = 'lesson';
+      const w = weekOf(d);
+      if (w){
+        const n = daySlots(d);
+        tip += `　第 ${w} 周　${n ? n + ' 节课' : '无课'}`;
+      }
+    }
+    if (exs.length && weekOf(d)){
+      const n = daySlots(d);
+      if (n) tip += `　当天另有 ${n} 节课`;
+    }
+    let cls = 'rd k-' + kind;
+    if (dow === 1) cls += ' wk';
+    if (s === todayS){ cls += ' is-today'; todayIdx = i; }
+    const w = weekOf(d);
+    cells += `<i class="${cls}"${w ? ` data-w="${w}"` : ''} title="${tip}"></i>`;
+    if (i === 0 || d.getDate() === 1) monthMarks.push({ i, label:`${d.getMonth()+1} 月` });
+  }
+
+  /* 单日考试：轨道上方标注 + 轨道上的菱形 */
+  EXAMS.filter(x => x.date).forEach(x => {
+    const i = idxOf(x.date);
+    if (i < 0 || i >= totalDays) return;
+    const p = ((i + 0.5) / totalDays * 100).toFixed(3) + '%';
+    const d = parseISO(x.date);
+    flags += `<span class="rf" style="left:${p}">${x.label} ${d.getMonth()+1}/${d.getDate()}</span>`;
+    markers += `<span class="rail-exam" style="left:${p}"></span>`;
+  });
+  /* 今天：轨道上的墨线 + 轴上的今天标签 */
+  if (todayIdx >= 0){
+    const p = ((todayIdx + 0.5) / totalDays * 100).toFixed(3) + '%';
+    markers += `<span class="rail-today" style="left:${p}"></span>`;
+    const d = addDays(start, todayIdx);
+    axis += `<span class="raxis-today" style="left:${p}">今天 ${d.getMonth()+1}/${d.getDate()}</span>`;
+  }
+  /* 区间考试：轨道下方的红色标签（右对齐在色带末端） */
+  EXAMS.filter(x => !x.date).forEach(x => {
+    const i1 = idxOf(x.to);
+    const a = parseISO(x.from), b = parseISO(x.to);
+    const p = Math.min(100, (i1 + 1) / totalDays * 100).toFixed(3) + '%';
+    axis += `<span class="raxis-exam" style="left:${p}">${x.label} ${a.getMonth()+1}/${a.getDate()}–${b.getDate()}</span>`;
+  });
+  monthMarks.forEach(m => {
+    axis += `<span class="ram" style="left:${pct(m.i)}">${m.label}</span>`;
+  });
+
+  document.getElementById('rail-flags').innerHTML = flags;
+  document.getElementById('rail-track').innerHTML = cells + markers;
+  document.getElementById('rail-axis').innerHTML = axis;
+  /* 窄屏时校历轨可横滑：开页直接滚到今天附近，让今天和考试标记落在视野里 */
+  const sc = document.getElementById('rail-scroll');
+  if (sc && sc.scrollWidth > sc.clientWidth){
+    const focus = todayIdx >= 0 ? todayIdx : (idxOf(EXAMS[0].date || EXAMS[0].from) >= 0 ? idxOf(EXAMS[0].date || EXAMS[0].from) : totalDays - 1);
+    sc.scrollLeft = Math.max(0, (focus + 0.5) / totalDays * sc.scrollWidth - sc.clientWidth * 0.4);
+  }
+  document.getElementById('rail-track').setAttribute('aria-label',
+    '学期校历：9 月 5 日至 6 日新生报到；9 月 7 日至 15 日入学教育；9 月 16 日至 30 日军训；10 月 1 日至 7 日国庆；10 月 8 日开课；10 月 21 日至 23 日校运动会；12 月 29 日外教数学考试；1 月 1 日元旦；1 月 11 日至 17 日期末考试；1 月 18 日至 22 日期末周；1 月 23 日放寒假。');
+}
+
+function renderKeydates(){
+  const tot = weekStats.reduce((a, x) => ({ slots:a.slots + x.slots, early:a.early + x.early }), { slots:0, early:0 });
+  let html = '';
+  EXAMS.forEach(x => {
+    const cd = examCountdown(x);
+    let when;
+    if (x.date){
+      const d = parseISO(x.date);
+      when = `${d.getMonth()+1} 月 ${d.getDate()} 日 ${dowName(d)}　第 ${weekOf(d)} 周`;
+    } else {
+      const a = parseISO(x.from), b = parseISO(x.to);
+      when = `${a.getMonth()+1} 月 ${a.getDate()} 日 — ${b.getDate()} 日　共 ${Math.round((b-a)/86400000)+1} 天`;
+    }
+    const txt = cd.big.length > 2 ? ' txt' : '';
+    html += `<div class="kd kd-exam${cd.state === 'today' ? ' today' : ''}${cd.state === 'past' ? ' past' : ''}">
+      <div><span class="kd-label">${x.label}</span><span class="kd-when">${when}</span></div>
+      <div class="kd-count${txt}"><b>${cd.big}</b>${cd.small ? `<span>${cd.small}</span>` : ''}</div>
+    </div>`;
+  });
+  html += `<div class="kd-stats">
+    <span><b>10</b>门课</span>
+    <span><b>27.5</b>学分</span>
+    <span><b>18</b>教学周</span>
+    <span><b>${tot.slots}</b>节课</span>
+    <span><b>${tot.early}</b>天早八</span>
+  </div>`;
+  document.getElementById('keydates').innerHTML = html;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   周课表
+   ══════════════════════════════════════════════════════════════ */
+const weeksEl = document.getElementById('weeks');
+const gridEl = document.getElementById('grid');
+const agendaEl = document.getElementById('agenda');
+const prevBtn = document.getElementById('prevw');
+const nextBtn = document.getElementById('nextw');
+const nowBtn = document.getElementById('nowbtn');
+
+function renderWeeks(){
+  weeksEl.innerHTML = weekStats.map(x => {
+    const ex = examsInRange(iso(x.s), iso(x.e));
+    const tip = `第 ${x.w} 周　${x.s.getMonth()+1}/${x.s.getDate()} 起　${x.slots ? x.slots + ' 节课' : '无课'}${ex.length ? '　有考试：' + ex.map(e => e.label).join('、') : ''}`;
+    return `<button class="wbtn${ex.length ? ' has-exam' : ''}" data-w="${x.w}" aria-pressed="${x.w === curWeek}" title="${tip}" type="button">
+      <span class="wn">W${x.w}</span>
+      <span class="wd">${x.s.getMonth()+1}/${x.s.getDate()}</span>
+    </button>`;
+  }).join('');
+  if (todayWeek === null) nowBtn.hidden = true;
+}
+
+function scrollWeeksToCur(behavior){
+  if (!weeksEl.clientWidth) return;
+  const t = weeksEl.querySelector(`.wbtn[data-w="${curWeek}"]`);
+  if (!t) return;
+  const wr = weeksEl.getBoundingClientRect(), tr = t.getBoundingClientRect();
+  const delta = (tr.left - wr.left) - (weeksEl.clientWidth - tr.width)/2;
+  weeksEl.scrollTo({ left: Math.max(0, weeksEl.scrollLeft + delta), behavior: behavior || 'auto' });
+}
+
+function renderLegend(el){
+  el.innerHTML = Object.entries(TYPES).map(([k,v]) =>
+    `<span class="lg"><i style="background:var(--${k})"></i>${v.label}</span>`
+  ).join('')
+  + `<span class="lg"><i style="background:var(--exam)"></i>考试</span>`
+  + `<span class="lg"><i style="background:var(--holiday)"></i>放假 / 调课</span>`
+  + `<span class="lg"><i style="background:var(--event)"></i>学校安排</span>`;
+}
+
+function renderWeekHead(){
+  const ws = weekStart(curWeek), we = addDays(ws, 6);
+  const total = countWeek(curWeek);
+  const rangeTxt = `${ws.getMonth()+1} 月 ${ws.getDate()} 日 — ${we.getMonth()+1} 月 ${we.getDate()} 日`;
+  const notes = [];
+
+  /* 本周无课（第 1—4 周）：说明主题 */
+  if (!total.slots){
+    const themes = [];
+    for (let i=0;i<7;i++){
+      const d = addDays(ws, i);
+      for (const ev of suppressingEvents(d)) if (!themes.includes(ev.label)) themes.push(ev.label);
+    }
+    notes.push(`<div class="callout c-empty"><b>本周无课</b>${themes.length ? themes.join('、') : '没有正式课程'}</div>`);
+  }
+
+  /* 考试 */
+  examsInRange(iso(ws), iso(we)).forEach(x => {
+    if (x.date){
+      const d = parseISO(x.date), cd = examCountdown(x);
+      const left = cd.state === 'upcoming' ? `　还有 ${cd.big} 天` : cd.state === 'today' ? '　就是今天' : '';
+      notes.push(`<div class="callout c-exam"><b>考试</b>${d.getMonth()+1} 月 ${d.getDate()} 日（${dowName(d)}）${x.label}${x.note ? `　${x.note}` : ''}${left}</div>`);
+    }
+  });
+
+  /* 外教授课（从 RULES 的 tc 字段现算） */
+  const tmap = new Map();
+  for (const r of RULES){
+    if (!r.tc || !r.w.includes(curWeek)) continue;
+    if (!tmap.has(r.c)) tmap.set(r.c, []);
+    if (!tmap.get(r.c).includes(r.tc)) tmap.get(r.c).push(r.tc);
+  }
+  if (tmap.size){
+    notes.push(`<div class="callout c-tc"><b>外教授课</b>${[...tmap].map(([c,ns]) => `${(COURSES[c]||{}).short || c}：${ns.join(' / ')}`).join('；')}</div>`);
+  }
+
+  /* 补课 */
+  for (let i=0;i<7;i++){
+    const d = addDays(ws, i), mk = makeupOf(d);
+    if (!mk) continue;
+    const fm = parseISO(mk.from);
+    notes.push(`<div class="callout c-makeup"><b>补课</b>${d.getMonth()+1} 月 ${d.getDate()} 日（${DOW[i]}）按第 ${mk.followsW} 周${DOW[mk.followsD-1]}课表上课　原定 ${fm.getMonth()+1} 月 ${fm.getDate()} 日（${DOW[mk.followsD-1]}）在假期里</div>`);
+  }
+
+  /* 需要单独点出的活动（校运动会） */
+  const notedMap = new Map();
+  for (let i=0;i<7;i++){
+    const d = addDays(ws, i);
+    for (const ev of notedEvents(d)){
+      if (!notedMap.has(ev.label)) notedMap.set(ev.label, []);
+      notedMap.get(ev.label).push(d);
+    }
+  }
+  notedMap.forEach((ds, label) => {
+    const f = ds[0], l = ds[ds.length-1];
+    const span = ds.length > 1
+      ? `${f.getMonth()+1} 月 ${f.getDate()} 日（${dowName(f)}）— ${l.getMonth()+1} 月 ${l.getDate()} 日（${dowName(l)}）`
+      : `${f.getMonth()+1} 月 ${f.getDate()} 日（${dowName(f)}）`;
+    notes.push(`<div class="callout c-event"><b>${label}</b>${span}，没有课程</div>`);
+  });
+
+  /* 当周讲座的提醒（冲突 / 晚上） */
+  TALK_SCHEDULE.filter(x => x.w === curWeek && (x.clash || x.note)).forEach(x => {
+    const d = parseISO(x.date);
+    notes.push(`<div class="callout c-event"><b>导论提醒</b>${d.getMonth()+1} 月 ${d.getDate()} 日：${x.clash || x.note}</div>`);
+  });
+
+  const stats = total.slots
+    ? `<span><b>${total.slots}</b>节课</span>${total.early ? `<span><b>${total.early}</b>天早八</span>` : ''}`
+    : '';
+
+  document.getElementById('weekhead').innerHTML = `
+    <div class="weekhead">
+      <h2 class="wh-t">第 ${curWeek} 周<span class="wh-range">${rangeTxt}</span></h2>
+      <div class="wh-stats">${stats}</div>
+    </div>
+    ${notes.length ? `<div class="wh-notes">${notes.join('')}</div>` : ''}`;
+}
+
+function blockHTML(b, compact){
+  const r = b.rule, m = b.meta;
+  const tip = `${r.c}　${r.r}　${fmtWeeks(r.w)}${r.tc ? '　外教 ' + r.tc : ''}`;
+  /* 教室后面的「（……）」备注（如 周日待确认）单独拆成警示行，别被省略号裁掉 */
+  const rm = String(r.r), mi = rm.indexOf('（');
+  const roomHTML = mi > 0
+    ? `<span class="room">${rm.slice(0, mi)}</span><span class="room warn">${rm.slice(mi + 1, rm.endsWith('）') ? -1 : undefined)}</span>`
+    : `<span class="room">${rm}</span>`;
+  return `<div class="blk t-${m.t}${compact ? ' compact' : ''}" title="${tip}">
+    <b>${m.short || r.c}</b>
+    ${roomHTML}
+    ${r.tc ? `<span class="tc"><i class="tc-tag">外教</i>${tShort(r.tc)}</span>` : ''}
+  </div>`;
+}
+
+function renderGrid(days){
+  const todayS = iso(new Date());
+  const hasAllday = days.some(d => d.allday.length);
+  let h = `<div class="tt-corner">节次</div>`;
+
+  /* 表头：星期 + 日期 */
+  days.forEach((day, j) => {
+    const d = day.date, isT = iso(d) === todayS;
+    const cls = ['tt-dh', j >= 5 ? 'we' : '', isT ? 'today' : '', j === 6 ? 'noborder' : ''].filter(Boolean).join(' ');
+    h += `<div class="${cls}" style="grid-column:${j+2};grid-row:1" ${isT ? 'aria-current="date"' : ''}>
+      <span class="dh-dow">${DOW[j]}</span>
+      <span class="dh-date">${d.getMonth()+1}/${d.getDate()}</span>
+      ${day.mk ? '<span class="dh-mk">补课</span>' : ''}
+    </div>`;
+  });
+
+  /* 全天行（考试 / 放假 / 补课） */
+  if (hasAllday){
+    days.forEach((day, j) => {
+      const items = day.allday.map(a =>
+        `<div class="alld k-${a.kind}"><span class="alld-tag">${a.tag}</span><b>${a.title}</b>${a.sub ? `<span class="alld-sub">${a.sub}</span>` : ''}</div>`
+      ).join('');
+      h += `<div class="tt-alld${j === 6 ? ' noborder' : ''}" style="grid-column:${j+2};grid-row:2">${items}</div>`;
+    });
+  }
+
+  /* 每日底色 */
+  days.forEach((day, j) => {
+    const d = day.date, isT = iso(d) === todayS;
+    const cls = ['tt-daybg', day.evs.length ? 'bg-ev' : '', day.mk ? 'bg-mk' : '',
+      examsOn(d).length ? 'bg-exam' : '', isT ? 'bg-today' : '', j >= 5 ? 'bg-we' : '', j === 6 ? 'noborder' : '']
+      .filter(Boolean).join(' ');
+    h += `<div class="${cls}" style="grid-column:${j+2};grid-row:3 / -1"></div>`;
+  });
+
+  /* 时间轴 + 空格背景 */
+  SLOTS.forEach((s, i) => {
+    const row = i + 3;
+    h += `<div class="tt-gut${i === SLOTS.length - 1 ? ' noborder' : ''}" style="grid-column:1;grid-row:${row}"><b>${s.name.replace('-','–').replace(' 节','')}</b><span>${s.time.replace('–',' – ')}</span></div>`;
+    days.forEach((day, j) => {
+      h += `<div class="tt-bg${i === SLOTS.length - 1 ? ' noborder' : ''}" style="grid-column:${j+2};grid-row:${row}"></div>`;
+    });
+  });
+
+  /* 课程块（跨行 + 同格冲突簇） */
+  days.forEach((day, j) => {
+    day.clusters.forEach(cl => {
+      const compact = cl.items.length > 1;
+      h += `<div class="tt-cl" style="grid-column:${j+2};grid-row:${cl.startRow + 2} / ${cl.endRow + 3}">${cl.items.map(b => blockHTML(b, compact)).join('')}</div>`;
+    });
+  });
+
+  gridEl.innerHTML = h;
+
+  /* 移动端议程 */
+  agendaEl.innerHTML = days.map((day, j) => {
+    const d = day.date, isT = iso(d) === todayS;
+    let items = day.allday.map(a =>
+      `<div class="alld k-${a.kind}"><span class="alld-tag">${a.tag}</span><b>${a.title}</b>${a.sub ? `<span class="alld-sub">${a.sub}</span>` : ''}</div>`
+    ).join('');
+    day.blocks.slice().sort((x, y) => x.startRow - y.startRow).forEach(b => {
+      const r = b.rule, m = b.meta;
+      items += `<div class="ag-item t-${m.t}">
+        <span class="ag-time">${SLOT_TIME[b.span] || ''}</span>
+        <div class="ag-main"><b>${r.c}</b><span class="ag-meta">${r.r}${r.tc ? '　外教 ' + r.tc : ''}</span></div>
+      </div>`;
+    });
+    return `<div class="ag-day${isT ? ' today' : ''}">
+      <div class="ag-head"><b>${DOW[j]}</b><span>${d.getMonth()+1} 月 ${d.getDate()} 日</span>${isT ? '<i>今天</i>' : ''}</div>
+      <div class="ag-body">${items || '<div class="ag-none">无课</div>'}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderWeek(){
+  if (!Number.isInteger(curWeek) || curWeek < 1 || curWeek > TERM.weeks){
+    curWeek = todayWeek || 1;
+  }
+  const ws = weekStart(curWeek);
+  const days = Array.from({length:7}, (_, i) => buildDay(addDays(ws, i)));
+  renderWeekHead();
+  renderGrid(days);
+  prevBtn.disabled = curWeek <= 1;
+  nextBtn.disabled = curWeek >= TERM.weeks;
+  weeksEl.querySelectorAll('.wbtn[data-w]').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === String(curWeek)));
+}
+
+function setWeek(w, opts){
+  opts = opts || {};
+  const nw = Math.min(TERM.weeks, Math.max(1, +w));
+  if (!Number.isFinite(nw)) return;
+  curWeek = nw;
+  renderWeek();
+  scrollWeeksToCur(opts.smooth ? 'smooth' : 'auto');
+}
+
+/* ══════════════════════════════════════════════════════════════
+   月历
+   ══════════════════════════════════════════════════════════════ */
+function keycardHTML(){
+  const inRange = (d, x) => x.date ? iso(d) === x.date : (iso(d) >= x.from && iso(d) <= x.to);
+  let html = '<div class="keycard"><h3>重要日期</h3>';
+  EXAMS.forEach(x => {
+    const cd = examCountdown(x);
+    let when;
+    if (x.date){
+      const d = parseISO(x.date);
+      when = `${d.getMonth()+1} 月 ${d.getDate()} 日 ${dowName(d)}　${x.note || ''}`;
+    } else {
+      const a = parseISO(x.from), b = parseISO(x.to);
+      when = `${a.getMonth()+1} 月 ${a.getDate()} 日 — ${b.getDate()} 日　${x.note || ''}`;
+    }
+    const txt = cd.big.length > 2 ? ' txt' : '';
+    html += `<div class="kc-exam"><div><div class="kc-name">${x.label}</div><div class="kc-when">${when}</div></div>
+      <div class="kc-count${txt}"><b>${cd.big}</b>${cd.small ? `<span>${cd.small}</span>` : ''}</div></div>`;
+  });
+  html += `<div class="kc-list">
+    <div><time>10/10 周六</time><span>补第 5 周周三的课</span></div>
+    <div><time>10/21—23</time><span>校运动会，无课</span></div>
+    <div><time>1/1 周五</time><span>元旦</span></div>
+    <div><time>1/23 周六</time><span>放寒假</span></div>
+  </div></div>`;
+  return html;
+}
+
+function renderMonths(){
+  const out = [];
+  const months = [[2026,8],[2026,9],[2026,10],[2026,11],[2027,0]]; // 9,10,11,12,1 月
+  const today = iso(new Date());
+  const CN_M = ['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
+
+  for (const [y,m] of months){
+    const first = new Date(y,m,1);
+    const daysInMonth = new Date(y,m+1,0).getDate();
+    const lead = (first.getDay()+6)%7;                 // 周一为首列
+    const cells = [];
+    for (let i=0;i<lead;i++) cells.push(null);
+    for (let d=1;d<=daysInMonth;d++) cells.push(new Date(y,m,d));
+    while (cells.length % 7 !== 0) cells.push(null);
+
+    let wMin = 99, wMax = 0;
+    for (const d of cells) if (d){ const w = weekOf(d); if (w){ wMin = Math.min(wMin, w); wMax = Math.max(wMax, w); } }
+    const examLabels = [];
+    for (const d of cells) if (d) examsOn(d).forEach(x => { if (!examLabels.includes(x.label)) examLabels.push(x.label); });
+    let headMeta = '';
+    if (wMin <= wMax) headMeta = wMin === wMax ? `第 ${wMin} 周` : `第 ${wMin}–${wMax} 周`;
+    if (examLabels.length) headMeta += (headMeta ? '　' : '') + examLabels.join('、');
+
+    let body = '';
+    for (const d of cells){
+      if (!d){ body += '<div class="day out"></div>'; continue; }
+      const s = iso(d), sup = suppressingEvents(d), w = weekOf(d), exs = examsOn(d), mk = makeupOf(d);
+      const isToday = s === today;
+      const isWe = d.getDay() === 0 || d.getDay() === 6;
+
+      let evChips = '', courseChips = '', tint = '';
+      sup.forEach(ev => {
+        const kind = ev.type === 'holiday' ? 'holiday' : 'misc';
+        if (!tint) tint = kind === 'holiday' ? ' is-hol' : ' is-ev';
+        evChips += `<div class="chip c-${kind}"><b>${ev.label}</b></div>`;
+      });
+      exs.forEach(x => {
+        tint = ' is-exam';
+        evChips += `<div class="chip c-exam"><b>${x.label}</b>${x.date ? '<small>时间待通知</small>' : ''}</div>`;
+      });
+      if (mk){
+        tint = ' is-mk';
+        evChips = `<div class="chip c-holiday"><b>补课</b><small>按第 ${mk.followsW} 周${DOW[mk.followsD-1]}</small></div>` + evChips;
+      }
+      if (!sup.length && w !== null){
+        const seen = new Set();
+        for (const sl of SLOTS){
+          for (const r of coursesAt(d, sl.k)){
+            /* 把教室并进去重键：几何1 实验课按教室分格，同一天仍可能有两格、教室不同 */
+            const key = r.c + (r.span || r.s) + r.r;
+            if (seen.has(key)) continue;
+            seen.add(key);
+            const meta = COURSES[r.c] || {t:r.t||'talk', short:r.short||r.c};
+            const span = r.span || r.s;
+            const tip = `${r.c}　${r.r}　${fmtWeeks(r.w)}${r.tc ? '　外教 ' + r.tc : ''}`;
+            courseChips += `<div class="chip c-${meta.t}" title="${tip}"><b>${meta.short || r.c}</b><small>${startOf(span)} · ${r.r}</small></div>`;
+          }
+        }
+      }
+
+      body += `<div class="day${isWe ? ' we' : ''}${isToday ? ' today' : ''}${tint}"${w ? ` data-w="${w}"` : ''} title="${d.getMonth()+1} 月 ${d.getDate()} 日${w ? '　第 ' + w + ' 周' : ''}">
+        <div class="dn"><span class="dnum">${d.getDate()}</span>${w ? `<span class="wk">W${w}</span>` : ''}</div>${evChips}${courseChips}</div>`;
+    }
+
+    const foots = [];
+    if (m === 8)  foots.push('9/5—6 新生报到　9/7—15 入学教育和体检　9/16—30 军训');
+    if (m === 9)  foots.push('10/8 正式上课　<b>10/10（周六）补第 5 周周三的课</b>', '10/21—23 校运动会，无课');
+    if (m === 10) foots.push('第 9、11 周周六有课（11/7、11/21）');
+    if (m === 11) foots.push('第 13 周周六、周日（12/5、12/6）与第 14 周周六（12/12）有课　<b>12/6 待确认</b>', '<b>12/29（周二）外教数学考试</b>');
+    if (m === 0)  foots.push('1/1 元旦（周五，连休以国务院公布为准）', '<b>1/11—17 期末考试</b>　校历期末周至 1/22　1/23 放寒假');
+
+    out.push(`<div class="month">
+      <div class="mhead"><b>${CN_M[m]}</b><span>${y} 年　${headMeta}</span></div>
+      <div class="dow">${DOW_S.map(x => `<div>${x}</div>`).join('')}</div>
+      <div class="days">${body}</div>
+      ${foots.length ? `<div class="mfoot">${foots.map(f => `<span>${f}</span>`).join('')}</div>` : ''}
+    </div>`);
+  }
+  out.push(keycardHTML());
+  document.getElementById('months').innerHTML = out.join('');
+}
+
+/* ══════════════════════════════════════════════════════════════
+   课程清单
+   ══════════════════════════════════════════════════════════════ */
+function renderCourses(){
+  document.getElementById('course-list').innerHTML = Object.entries(COURSES).map(([name, m]) => {
+    const tt = TYPES[m.t] || { label:'—', c:'talk' };
+    const lines = RULES.filter(r => r.c === name).map(r => {
+      const span = r.span || r.s;
+      return { r, span, t0: startOf(span), w0: Math.min(...r.w) };
+    }).sort((a, b) => a.w0 - b.w0 || a.r.d - b.r.d || a.span.localeCompare(b.span));
+    const theory = lines.filter(x => !x.r.r.includes('实验1班'));
+    const labs = lines.filter(x => x.r.r.includes('实验1班'));
+
+    const lineHTML = x => `<li>
+      <span class="ct-day">${DOW[x.r.d-1]}</span>
+      <span class="ct-slot">${x.span.replace('-','–')} 节　${x.t0}</span>
+      <span class="ct-room">${x.r.r}</span>
+      <span class="ct-wk">${fmtWeeks(x.r.w)}</span>
+      ${x.r.tc ? `<span class="ct-tc"><i class="tc-tag">外教</i>${x.r.tc}</span>` : ''}
+    </li>`;
+
+    let times = '';
+    if (lines.length){
+      if (!labs.length){
+        times = `<ul class="cc-times">${lines.map(lineHTML).join('')}</ul>`;
+      } else {
+        times = `<ul class="cc-times">${theory.map(lineHTML).join('')}</ul>
+          <details class="cc-more"><summary>实验课 · 仅实验1班（${labs.length} 条）</summary>
+            <ul class="cc-times">${labs.map(lineHTML).join('')}</ul>
+          </details>`;
+      }
+    }
+
+    return `<article class="cc t-${m.t}">
+      <div class="cc-head">
+        <span class="cc-mark t-${m.t}">${m.short || name}</span>
+        <div class="cc-title"><h3>${name}</h3><div class="cc-type">${tt.label}</div></div>
+        <div class="cc-credit"><b>${m.credit ?? '—'}</b><span>${m.credit != null ? '学分' : '学分待定'}</span></div>
+      </div>
+      <div class="cc-meta">
+        <span>教师　<b>${m.teacher}</b></span>
+        <span>学时　<b>${m.hours ?? '—'}</b></span>
+      </div>
+      ${m.note ? `<p class="cc-note">${m.note}</p>` : ''}
+      ${lines.length ? times : `<p class="cc-note" style="margin-top:12px">上课时间、地点以体育部通知为准。</p>`}
+    </article>`;
+  }).join('');
+}
+
+document.getElementById('talks').innerHTML = TALKS.map(([n, w, d]) =>
+  `<dt>${n}</dt><dd>${w}　<span style="color:var(--ink-3)">${d}</span></dd>`).join('');
 
 /* 数学专业导论排期表（数据只在 TALK_SCHEDULE 里写一次） */
-document.getElementById('tstbody').innerHTML = TALK_SCHEDULE.map(x=>{
-  const d = new Date(+x.date.slice(0,4), +x.date.slice(5,7)-1, +x.date.slice(8,10));
-  const wd = DOW[d.getDay()===0 ? 6 : d.getDay()-1];
+document.getElementById('tstbody').innerHTML = TALK_SCHEDULE.map(x => {
+  const d = parseISO(x.date);
+  const wd = dowName(d);
   const isToday = iso(d) === iso(new Date());
   const marks = [x.note, x.clash].filter(Boolean);
-  return `<tr${isToday?' style="background:var(--talk-bg)"':''}>
-    <td class="cname">${d.getMonth()+1}/${d.getDate()}${isToday?' <span style="color:var(--talk);font-size:11.5px">今天</span>':''}
-      <div style="font-weight:400;font-size:11.5px;color:var(--ink3);margin-top:2px">${wd}</div></td>
+  return `<tr${isToday ? ' class="today-row"' : ''}>
+    <td class="cname">${d.getMonth()+1}/${d.getDate()}${isToday ? ' <span style="color:var(--talk);font-size:11.5px">今天</span>' : ''}
+      <span class="sub-muted">${wd}</span></td>
     <td class="tnum">W${x.w}</td>
     <td class="tnum">${x.s} 节</td>
-    <td class="tnum">${SLOT_TIME[x.s]||'—'}</td>
+    <td class="tnum">${SLOT_TIME[x.s] || '—'}</td>
     <td>${x.t}</td>
-    <td>${x.topic}${marks.length?`<div style="font-size:11.5px;color:var(--warn);margin-top:2px">注意：${marks.join('；')}</div>`:''}</td>
+    <td>${x.topic}${marks.length ? `<div class="warnline">注意：${marks.join('；')}</div>` : ''}</td>
     <td class="tnum">${x.room}</td>
   </tr>`;
 }).join('');
 
 /* 调课 / 补课清单（数据只在 MAKEUPS 里写一次，其它视图都从它读） */
-document.getElementById('mklist').innerHTML = MAKEUPS.length ? MAKEUPS.map(m=>{
-  const fm = +m.from.slice(5,7), fd = +m.from.slice(8,10);
-  const d = new Date(+m.date.slice(0,4), +m.date.slice(5,7)-1, +m.date.slice(8,10));
-  const dw = DOW[d.getDay()===0 ? 6 : d.getDay()-1];
-  return `<li><b>${d.getMonth()+1} 月 ${d.getDate()} 日（${dw}）</b>按「${m.label}」上课`
-       + `　<span style="color:var(--ink3)">原定 ${fm} 月 ${fd} 日 · 来源：${m.source}</span></li>`;
-}).join('') : '<li style="color:var(--ink3)">暂无调课 / 补课安排。</li>';
+document.getElementById('mklist').innerHTML = MAKEUPS.length ? MAKEUPS.map(m => {
+  const d = parseISO(m.date), fm = parseISO(m.from);
+  return `<li><b>${d.getMonth()+1} 月 ${d.getDate()} 日（${dowName(d)}）</b>按「${m.label}」上课
+    <span class="dim">　原定 ${fm.getMonth()+1} 月 ${fm.getDate()} 日　来源：${m.source}</span></li>`;
+}).join('') : '<li class="dim">暂无调课 / 补课安排。</li>';
 
 /* ══════════════════════════════════════════════════════════════
    教学周速查
    ══════════════════════════════════════════════════════════════ */
-document.getElementById('wtbody').innerHTML = Array.from({length:TERM.weeks},(_,i)=>{
-  const w=i+1, s=weekStart(w), e=addDays(s,6);
+document.getElementById('wtbody').innerHTML = Array.from({length:TERM.weeks}, (_, i) => {
+  const w = i + 1, s = weekStart(w), e = addDays(s, 6);
   const c = countWeek(w);
-  if (w<=4){
+  let note;
+  if (w <= 4){
     note = ['入学教育和体检','入学教育结束 → 9/16 起军训','军训（9/25 中秋节）','军训 → 10/1 起国庆'][w-1];
   } else {
     note = c.slots ? `${c.slots} 节课` : '无课';
-    if (c.early) note += ` · ${c.early} 天早八`;
+    if (c.early) note += `　${c.early} 天早八`;
     const mkDays = [];
-    for (let i=0;i<7;i++){ const d=addDays(s,i); if (makeupOf(d)) mkDays.push(`${d.getMonth()+1}/${d.getDate()} 补课`); }
-    if (mkDays.length) note += ` · ${mkDays.join('、')}`;
-    const bdNames = [];
-    for (let i=0;i<7;i++){ const d=addDays(s,i); for (const ev of notedEvents(d)) if (!bdNames.includes(ev.label)) bdNames.push(ev.label); }
-    if (bdNames.length) note += ` · ${bdNames.join('、')}`;
+    for (let k=0;k<7;k++){ const d = addDays(s, k); if (makeupOf(d)) mkDays.push(`${d.getMonth()+1}/${d.getDate()} 补课`); }
+    if (mkDays.length) note += `　${mkDays.join('、')}`;
+    const bd = [];
+    for (let k=0;k<7;k++){ const d = addDays(s, k); for (const ev of notedEvents(d)) if (!bd.includes(ev.label)) bd.push(ev.label); }
+    if (bd.length) note += `　${bd.join('、')}`;
+    examsInRange(iso(s), iso(e)).forEach(x => {
+      if (x.date){ const d = parseISO(x.date); note += `　${d.getMonth()+1}/${d.getDate()} ${x.label}`; }
+    });
   }
-  return `<tr><td class="cname">W${w}</td><td class="tnum">${s.getMonth()+1} 月 ${s.getDate()} 日</td><td class="tnum">${e.getMonth()+1} 月 ${e.getDate()} 日</td><td style="color:var(--ink2)">${note}</td></tr>`;
+  return `<tr><td class="cname">W${w}</td><td class="tnum">${s.getMonth()+1} 月 ${s.getDate()} 日</td><td class="tnum">${e.getMonth()+1} 月 ${e.getDate()} 日</td><td>${note}</td></tr>`;
 }).join('');
 
 /* ══════════════════════════════════════════════════════════════
-   顶部统计 + 标签切换
+   交互：标签切换 / 周切换 / 键盘 / 校历轨点击
    ══════════════════════════════════════════════════════════════ */
-(function(){
-  let slots=0, early=0;
-  for (let w=1; w<=TERM.weeks; w++){ const c=countWeek(w); slots+=c.slots; early+=c.early; }
-  document.getElementById('s-early').textContent = early;
-  document.getElementById('s-slots').textContent = slots;
-})();
+const tabs = [...document.querySelectorAll('.tab')];
+tabs.forEach(t => { t.tabIndex = t.getAttribute('aria-selected') === 'true' ? 0 : -1; });
 
-document.querySelectorAll('.tab').forEach(t=>{
-  t.addEventListener('click',()=>{
-    document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected', x===t));
-    document.querySelectorAll('.panel').forEach(p=>p.hidden = (p.id !== 'p-'+t.dataset.p));
-    window.scrollTo({top:0,behavior:'smooth'});
-    /* 从别的标签切回「周课表」时，面板刚才还是隐藏的、量不到位置，
-       所以要在这里补一次居中（首屏那次调用可能被隐藏状态挡掉了）。 */
-    if (t.dataset.p === 'week') scrollWeeksToCur();
+function showTab(p){
+  if (!document.getElementById('p-' + p)) p = 'week';
+  tabs.forEach(t => {
+    const on = t.dataset.p === p;
+    t.setAttribute('aria-selected', on);
+    t.tabIndex = on ? 0 : -1;
+  });
+  document.querySelectorAll('.panel').forEach(panel => { panel.hidden = panel.id !== 'p-' + p; });
+  if (history.replaceState) history.replaceState(null, '', '#' + p);
+  if (p === 'week') scrollWeeksToCur();
+}
+
+function goWeek(w, scrollToPanel){
+  setWeek(w);
+  showTab('week');
+  if (scrollToPanel){
+    const nav = document.querySelector('.nav');
+    const navH = nav ? nav.getBoundingClientRect().height : 0;
+    const top = document.getElementById('p-week').getBoundingClientRect().top + window.scrollY - navH - 4;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+  }
+}
+
+tabs.forEach(t => {
+  t.addEventListener('click', () => {
+    showTab(t.dataset.p);
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  t.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    const i = tabs.indexOf(t);
+    const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+    n.focus(); n.click();
   });
 });
 
-/* 周选择器吸顶时要知道顶部导航的真实高度（字体/换行会让它变），
-   实测后写进 CSS 变量 --navh，别在 CSS 里写死像素。 */
+weeksEl.addEventListener('click', e => {
+  const b = e.target.closest('.wbtn[data-w]');
+  if (!b || !b.dataset.w) return;
+  setWeek(+b.dataset.w, { smooth:true });
+});
+prevBtn.addEventListener('click', () => setWeek(curWeek - 1, { smooth:true }));
+nextBtn.addEventListener('click', () => setWeek(curWeek + 1, { smooth:true }));
+nowBtn.addEventListener('click', () => {
+  if (todayWeek !== null) setWeek(todayWeek, { smooth:true });
+});
+/* 「回到本周」显隐：只有今天不在学期内时才隐藏（旧版行为，保持） */
+if (todayWeek === null) nowBtn.hidden = true;
+
+document.getElementById('rail-track').addEventListener('click', e => {
+  const c = e.target.closest('.rd[data-w]');
+  if (c) goWeek(+c.dataset.w, true);
+});
+document.getElementById('months').addEventListener('click', e => {
+  const el = e.target.closest('.day[data-w]');
+  if (el) goWeek(+el.dataset.w, true);
+});
+
+/* 周视图下左右方向键翻周 */
+document.addEventListener('keydown', e => {
+  if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  if (document.getElementById('p-week').hidden) return;
+  const tag = (e.target && e.target.tagName) || '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'SUMMARY') return;
+  const t = e.target instanceof Element ? e.target.closest('.tab') : null;
+  if (t) return;   /* 焦点在标签上时方向键归标签切换 */
+  e.preventDefault();
+  setWeek(curWeek + (e.key === 'ArrowRight' ? 1 : -1), { smooth:true });
+});
+
+/* 吸顶偏移：实测导航高度写入 --navh，字体 / 换行变化时也不写死像素 */
 (function(){
-  const nav = document.querySelector('nav');
+  const nav = document.querySelector('.nav');
   if (!nav) return;
   const setNavH = () => {
     const h = Math.round(nav.getBoundingClientRect().height);
@@ -947,15 +1634,28 @@ document.querySelectorAll('.tab').forEach(t=>{
   setNavH();
   window.addEventListener('resize', setNavH);
   window.addEventListener('orientationchange', setNavH);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setNavH).catch(()=>{});
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setNavH).catch(() => {});
 })();
+
+/* ══════════════════════════════════════════════════════════════
+   启动
+   ══════════════════════════════════════════════════════════════ */
+renderLegend(document.getElementById('legend'));
+renderToday();
+renderRail();
+renderKeydates();
+renderWeeks();
+renderWeek();
+renderMonths();
+renderCourses();
+
+/* 首屏渲染完立刻把当前周卡片摆到选择器中间（瞬时，别做平滑动画，免得开页先看到 W1 再划过去） */
+scrollWeeksToCur();
 
 /* 直链：#week / #month / #courses / #info 可直接打开对应视图 */
 (function(){
   const h = (location.hash || '').replace('#','');
-  if (!h) return;
-  const t = document.querySelector('.tab[data-p="' + h + '"]');
-  if (t) t.click();
+  if (h && document.querySelector('.tab[data-p="' + h + '"]')) showTab(h);
 })();
 
 document.getElementById('built').textContent = '生成于 ' + new Date().toLocaleDateString('zh-CN');
