@@ -83,13 +83,42 @@ button{font:inherit;color:inherit}
 .t-meta{display:block;font-size:13px;color:var(--ink-2);margin-top:3px}
 .t-meta b{color:var(--exam)}
 
+/* 手机首屏「今天」：只在窄屏显示，打开即见当天全部课程 */
+.m-today{display:none}
+.mt-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:10px}
+.mt-school{font-size:11px;color:var(--ink-3);margin:0 0 3px;letter-spacing:.02em}
+.mt-brand{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:.02em;line-height:1.2;margin:0}
+.mt-week{font-size:12px;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums;padding-bottom:2px}
+.mt-card{border:1px solid var(--rule);border-radius:14px;background:var(--surface);overflow:hidden}
+.mt-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:9px 13px;background:var(--surface-2);border-bottom:1px solid var(--rule-soft)}
+.mt-head b{font-family:var(--serif);font-size:15.5px;font-weight:700;letter-spacing:.01em}
+.mt-head span{font-size:12px;color:var(--ink-3);white-space:nowrap}
+.mt-body{padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.mt-row{display:flex;gap:10px;align-items:flex-start;padding:7px 9px;border-radius:9px;background:var(--cbg);border-left:3px solid var(--c)}
+.mt-time{flex:none;font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:78px;padding-top:2px;color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+.mt-main{min-width:0}
+.mt-main b{display:block;font-size:14px;line-height:1.35;color:var(--c)}
+.mt-meta{display:block;font-size:12px;line-height:1.45;color:color-mix(in srgb,var(--c) 55%,var(--ink))}
+.mt-none{font-size:13px;color:var(--ink-2);padding:3px 3px 1px}
+.mt-next{display:block;font-size:12px;color:var(--ink-3);padding:0 3px 3px;line-height:1.5}
+.mt-exams{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mt-pill{display:inline-flex;align-items:baseline;gap:5px;font-size:12px;font-weight:600;color:var(--exam);background:var(--exam-bg);border:1px solid color-mix(in srgb,var(--exam) 28%,transparent);border-radius:99px;padding:4px 10px;line-height:1.4;white-space:nowrap}
+.mt-pill b{font-weight:700}
+.mt-sem{margin-top:10px;border:1px solid var(--rule);border-radius:12px;background:var(--surface);padding:0 12px}
+.mt-sem summary{cursor:pointer;list-style:none;font-size:12.5px;font-weight:600;color:var(--ink-2);padding:9px 0;display:flex;justify-content:space-between;align-items:center}
+.mt-sem summary::-webkit-details-marker{display:none}
+.mt-sem summary::after{content:"展开";font-size:11.5px;color:var(--ink-3);font-weight:500}
+.mt-sem[open] summary::after{content:"收起"}
+.mt-sem .rail-wrap{margin:2px 0 12px}
+.mt-sem .rail-head{margin-bottom:8px}
+
 .rail-wrap{margin-top:32px}
 .rail-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px;flex-wrap:wrap}
 .rail-head b{font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.05em}
 .rail-legend{display:flex;gap:14px;font-size:11.5px;color:var(--ink-3);flex-wrap:wrap}
 .rail-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .rail-scroll{overflow-x:auto;scrollbar-width:thin}
-.rail-inner{position:relative;min-width:760px}
+.rail-inner{position:relative;min-width:780px}
 .rail-flags{position:relative;height:24px}
 .rf{position:absolute;bottom:3px;transform:translateX(-100%);padding-right:8px;font-size:12px;font-weight:700;color:var(--exam);white-space:nowrap}
 .rail-track{position:relative;display:flex;height:22px;border-radius:4px}
@@ -109,7 +138,7 @@ button{font:inherit;color:inherit}
 .ram{position:absolute;top:0;padding-left:5px;white-space:nowrap;line-height:17px}
 .ram::before{content:"";position:absolute;left:0;top:-5px;width:1px;height:4px;background:var(--ink-3)}
 .raxis-today{position:absolute;top:1px;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:11px;font-weight:700;line-height:17px;padding:0 7px;border-radius:99px;white-space:nowrap}
-.raxis-exam{position:absolute;top:1px;transform:translateX(-100%);background:var(--exam-solid);color:var(--on-exam-solid);font-size:11px;font-weight:700;line-height:17px;padding:0 7px;border-radius:99px;white-space:nowrap}
+.rf.rf-range{background:var(--exam-solid);color:var(--on-exam-solid);font-size:11px;line-height:17px;padding:0 7px;border-radius:99px;bottom:4px}
 
 /* 重要考试倒数 + 学期总览 */
 .keydates{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;margin-top:20px}
@@ -230,26 +259,39 @@ button{font:inherit;color:inherit}
 .blk.compact .room{font-size:11px}
 .blk.compact .tc{display:none}
 
-/* ── 议程列表（手机） ── */
-.agenda{display:none}
+/* ── 手机端：报头收起，课表仍是节次 × 星期 的表格，可左右滑动；时间列吸左 ── */
+.tt-hint{display:none}
 @media (max-width:880px){
-  .tt-card{display:none}
-  .agenda{display:flex;flex-direction:column;gap:10px}
+  .mast{display:none}
+  .m-today{display:block;padding-top:12px}
+  body:not([data-tab="week"]) .m-today{display:none}
+  .nav{margin-top:14px}
+  .tt-hint{display:block;font-size:12px;color:var(--ink-3);margin:0 0 8px;text-align:center}
+  .tt-card{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tt-card::-webkit-scrollbar{height:6px}
+  .tt-card::-webkit-scrollbar-thumb{background:var(--rule);border-radius:3px}
+  .tt{grid-template-columns:70px repeat(7,minmax(86px,1fr));grid-template-rows:auto auto repeat(5,minmax(86px,auto));min-width:672px}
+  .tt-corner,.tt-gut{position:sticky;left:0;z-index:4}
+  .tt-corner{z-index:5;box-shadow:4px 0 6px -4px rgba(16,24,40,.18)}
+  .tt-gut{box-shadow:4px 0 6px -4px rgba(16,24,40,.12)}
+  .tt-dh{padding:9px 4px 8px}
+  .tt-dh .dh-dow{font-size:11.5px}
+  .tt-dh .dh-date{font-size:13.5px}
+  .tt-gut b{font-size:12px}
+  .tt-gut span{font-size:9.5px;letter-spacing:-.02em}
+  .blk{padding:6px 5px 5px 9px}
+  .blk b{font-size:12.5px}
+  .blk .room{font-size:10.5px}
+  .blk .room.warn{font-size:10px}
+  .blk .tc{font-size:10px;gap:3px}
+  .blk.compact{padding:4px 4px 3px 8px}
+  .blk.compact b{font-size:11.5px}
+  .blk.compact .room{font-size:10px}
+  .tt-alld{padding:4px 3px}
+  .alld{padding:5px 6px}
+  .alld b{font-size:11.5px}
+  .alld-sub{font-size:10px}
 }
-.ag-day{border:1px solid var(--rule);border-radius:14px;background:var(--surface);overflow:hidden}
-.ag-day.today{border-color:var(--ink)}
-.ag-head{display:flex;align-items:baseline;gap:10px;padding:9px 14px;background:var(--surface-2);border-bottom:1px solid var(--rule-soft)}
-.ag-head b{font-family:var(--serif);font-size:16.5px;font-weight:700}
-.ag-head span{font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
-.ag-head i{font-style:normal;font-size:11px;font-weight:700;margin-left:auto;color:var(--paper);background:var(--ink);padding:1px 8px;border-radius:99px}
-.ag-body{padding:9px 11px;display:flex;flex-direction:column;gap:6px}
-.ag-body .alld{margin:0}
-.ag-item{display:flex;gap:12px;align-items:flex-start;padding:9px 11px;border-radius:10px;background:var(--cbg);border-left:3px solid var(--c)}
-.ag-time{font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:82px;padding-top:2px;color:color-mix(in srgb,var(--c) 70%,var(--ink))}
-.ag-main{min-width:0}
-.ag-main b{display:block;font-size:14.5px;line-height:1.35;color:var(--c)}
-.ag-meta{display:block;font-size:12px;color:color-mix(in srgb,var(--c) 55%,var(--ink))}
-.ag-none{font-size:12.5px;color:var(--ink-3);padding:3px 3px 4px}
 
 /* ══════════════ 月历 ══════════════ */
 .cal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
@@ -374,8 +416,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--rule);font-si
   body{background:#fff}
   .nav,.weekbar,.rail-scroll,.legend,.wb-arrow,.nowbtn{display:none!important}
   .panel[hidden]{display:block!important}
-  .tt-card{display:block!important}
-  .agenda{display:none!important}
+  .tt-card{display:block!important;overflow:visible!important}
   .sheet{max-width:none;padding:0}
   .mast{padding-top:0}
   .cc,.month,.tt-card{break-inside:avoid}
@@ -384,6 +425,9 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--rule);font-si
 </head>
 <body>
 <div class="sheet">
+
+<!-- 手机端首屏：今天的全部课程（桌面端隐藏，见 CSS） -->
+<section class="m-today" id="m-today" aria-label="今天的课程"></section>
 
 <header class="mast">
   <div class="mast-top">
@@ -447,8 +491,8 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--rule);font-si
     </div>
     <div id="weekhead"></div>
     <div class="legend" id="legend"></div>
+    <p class="tt-hint">表格可左右滑动，查看整周 7 天</p>
     <div class="tt-card"><div class="tt" id="grid"></div></div>
-    <div class="agenda" id="agenda"></div>
   </section>
 
   <!-- ══════════ 月历 ══════════ -->
@@ -1047,12 +1091,12 @@ function renderRail(){
     const d = addDays(start, todayIdx);
     axis += `<span class="raxis-today" style="left:${p}">今天 ${d.getMonth()+1}/${d.getDate()}</span>`;
   }
-  /* 区间考试：轨道下方的红色标签（右对齐在色带末端） */
+  /* 区间考试：同样标在轨道上方（右对齐在色带末端） */
   EXAMS.filter(x => !x.date).forEach(x => {
     const i1 = idxOf(x.to);
     const a = parseISO(x.from), b = parseISO(x.to);
     const p = Math.min(100, (i1 + 1) / totalDays * 100).toFixed(3) + '%';
-    axis += `<span class="raxis-exam" style="left:${p}">${x.label} ${a.getMonth()+1}/${a.getDate()}–${b.getDate()}</span>`;
+    flags += `<span class="rf rf-range" style="left:${p}">${x.label} ${a.getMonth()+1}/${a.getDate()}–${b.getDate()}</span>`;
   });
   monthMarks.forEach(m => {
     axis += `<span class="ram" style="left:${pct(m.i)}">${m.label}</span>`;
@@ -1061,12 +1105,7 @@ function renderRail(){
   document.getElementById('rail-flags').innerHTML = flags;
   document.getElementById('rail-track').innerHTML = cells + markers;
   document.getElementById('rail-axis').innerHTML = axis;
-  /* 窄屏时校历轨可横滑：开页直接滚到今天附近，让今天和考试标记落在视野里 */
-  const sc = document.getElementById('rail-scroll');
-  if (sc && sc.scrollWidth > sc.clientWidth){
-    const focus = todayIdx >= 0 ? todayIdx : (idxOf(EXAMS[0].date || EXAMS[0].from) >= 0 ? idxOf(EXAMS[0].date || EXAMS[0].from) : totalDays - 1);
-    sc.scrollLeft = Math.max(0, (focus + 0.5) / totalDays * sc.scrollWidth - sc.clientWidth * 0.4);
-  }
+  scrollRailToToday();
   document.getElementById('rail-track').setAttribute('aria-label',
     '学期校历：9 月 5 日至 6 日新生报到；9 月 7 日至 15 日入学教育；9 月 16 日至 30 日军训；10 月 1 日至 7 日国庆；10 月 8 日开课；10 月 21 日至 23 日校运动会；12 月 29 日外教数学考试；1 月 1 日元旦；1 月 11 日至 17 日期末考试；1 月 18 日至 22 日期末周；1 月 23 日放寒假。');
 }
@@ -1100,12 +1139,111 @@ function renderKeydates(){
   document.getElementById('keydates').innerHTML = html;
 }
 
+/* 校历轨在窄屏可横滑：滚到今天附近，让今天和考试标记落在视野里；
+   折叠在 <details> 里时 clientWidth 为 0，直接跳过，展开后再调一次 */
+function scrollRailToToday(){
+  const sc = document.getElementById('rail-scroll');
+  const track = document.getElementById('rail-track');
+  if (!sc || !track || !sc.clientWidth || sc.scrollWidth <= sc.clientWidth) return;
+  const cells = [...track.querySelectorAll('.rd')];
+  let idx = cells.findIndex(c => c.classList.contains('is-today'));
+  if (idx < 0) idx = cells.findIndex(c => c.classList.contains('k-exam'));
+  if (idx < 0) idx = cells.length - 1;
+  sc.scrollLeft = Math.max(0, (idx + 0.5) / cells.length * sc.scrollWidth - sc.clientWidth * 0.4);
+}
+
+/* 校历轨归属：手机端收进「学期校历」折叠面板，桌面端放回报头 */
+const mqMobile = window.matchMedia('(max-width: 880px)');
+function placeRail(){
+  const railWrap = document.querySelector('.rail-wrap');
+  const mast = document.querySelector('.mast');
+  const slot = document.getElementById('m-rail-slot');
+  if (!railWrap || !mast) return;
+  if (mqMobile.matches){
+    if (slot && railWrap.parentElement !== slot) slot.appendChild(railWrap);
+  } else if (railWrap.parentElement !== mast){
+    mast.insertBefore(railWrap, document.getElementById('keydates'));
+  }
+  scrollRailToToday();
+}
+
+/* 下一个有课的日子（今天无课时给一句提示） */
+function nextClassDay(from){
+  for (let i=1;i<=45;i++){
+    const d = addDays(from, i);
+    if (suppressingEvents(d).length) continue;
+    if (daySlots(d) > 0) return d;
+  }
+  return null;
+}
+
+/* 手机首屏「今天」：列出当天全部课程 / 考试 / 放假与考试倒数 */
+function renderMobileToday(dateOverride){
+  const el = document.getElementById('m-today');
+  /* 重建前先把寄放在这里的校历轨挪回报头，免得随 innerHTML 一起被清掉 */
+  const kept = el.querySelector('.rail-wrap');
+  if (kept && kept.parentElement !== document.querySelector('.mast')) document.querySelector('.mast').appendChild(kept);
+  const d = dateOverride ? dayOnly(dateOverride) : dayOnly(new Date());
+  const day = buildDay(d);
+  const w = weekOf(d);
+  const dateTxt = `${d.getMonth()+1} 月 ${d.getDate()} 日 ${dowName(d)}`;
+
+  let body = '';
+  day.allday.forEach(a => {
+    body += `<div class="alld k-${a.kind}"><span class="alld-tag">${a.tag}</span><b>${a.title}</b>${a.sub ? `<span class="alld-sub">${a.sub}</span>` : ''}</div>`;
+  });
+  day.blocks.slice().sort((x, y) => x.startRow - y.startRow || x.rule.d - y.rule.d).forEach(b => {
+    const r = b.rule, m = b.meta;
+    const meta = [r.r, r.tc ? '外教 ' + tShort(r.tc) : ''].filter(Boolean).join('　');
+    body += `<div class="mt-row t-${m.t}">
+      <span class="mt-time">${SLOT_TIME[b.span] || ''}</span>
+      <div class="mt-main"><b>${r.c}</b><span class="mt-meta">${meta}</span></div>
+    </div>`;
+  });
+  if (!day.blocks.length){
+    if (!day.allday.length) body += `<div class="mt-none">今天没有课</div>`;
+    const nxt = nextClassDay(d);
+    if (nxt){
+      const diff = Math.round((nxt - d) / 86400000);
+      const rel = diff === 1 ? '明天' : `${nxt.getMonth()+1} 月 ${nxt.getDate()} 日`;
+      body += `<span class="mt-next">下一上课日：${rel}（${dowName(nxt)} ${nxt.getMonth()+1}/${nxt.getDate()}）　${daySlots(nxt)} 节课</span>`;
+    }
+  }
+
+  let pills = '';
+  EXAMS.forEach(x => {
+    const cd = examCountdown(x);
+    if (cd.state === 'past') return;
+    let txt;
+    if (cd.state === 'today') txt = x.date ? `<b>${x.label}</b>就在今天` : `<b>${x.label}</b>${cd.big}${cd.small ? '（' + cd.small + '）' : ''}`;
+    else txt = `<b>${x.label}</b>${cd.big} ${cd.small}`;
+    pills += `<span class="mt-pill">${txt}</span>`;
+  });
+
+  el.innerHTML = `
+    <div class="mt-top">
+      <div>
+        <p class="mt-school">东华理工大学　数学与应用数学（中外合作）</p>
+        <p class="mt-brand">2623606 班课程表</p>
+      </div>
+      <span class="mt-week">${w ? `第 ${w} 周` : ''}</span>
+    </div>
+    <div class="mt-card">
+      <div class="mt-head"><b>今天 · ${dateTxt}</b><span>${day.blocks.length ? daySlots(d) + ' 节课' : '无课'}</span></div>
+      <div class="mt-body">${body}</div>
+    </div>
+    ${pills ? `<div class="mt-exams">${pills}</div>` : ''}
+    <details class="mt-sem"><summary>学期校历与假期安排</summary><div id="m-rail-slot"></div></details>`;
+  const det = el.querySelector('.mt-sem');
+  if (det) det.addEventListener('toggle', () => { if (det.open) scrollRailToToday(); });
+  placeRail();
+}
+
 /* ══════════════════════════════════════════════════════════════
    周课表
    ══════════════════════════════════════════════════════════════ */
 const weeksEl = document.getElementById('weeks');
 const gridEl = document.getElementById('grid');
-const agendaEl = document.getElementById('agenda');
 const prevBtn = document.getElementById('prevw');
 const nextBtn = document.getElementById('nextw');
 const nowBtn = document.getElementById('nowbtn');
@@ -1287,25 +1425,6 @@ function renderGrid(days){
   });
 
   gridEl.innerHTML = h;
-
-  /* 移动端议程 */
-  agendaEl.innerHTML = days.map((day, j) => {
-    const d = day.date, isT = iso(d) === todayS;
-    let items = day.allday.map(a =>
-      `<div class="alld k-${a.kind}"><span class="alld-tag">${a.tag}</span><b>${a.title}</b>${a.sub ? `<span class="alld-sub">${a.sub}</span>` : ''}</div>`
-    ).join('');
-    day.blocks.slice().sort((x, y) => x.startRow - y.startRow).forEach(b => {
-      const r = b.rule, m = b.meta;
-      items += `<div class="ag-item t-${m.t}">
-        <span class="ag-time">${SLOT_TIME[b.span] || ''}</span>
-        <div class="ag-main"><b>${r.c}</b><span class="ag-meta">${r.r}${r.tc ? '　外教 ' + r.tc : ''}</span></div>
-      </div>`;
-    });
-    return `<div class="ag-day${isT ? ' today' : ''}">
-      <div class="ag-head"><b>${DOW[j]}</b><span>${d.getMonth()+1} 月 ${d.getDate()} 日</span>${isT ? '<i>今天</i>' : ''}</div>
-      <div class="ag-body">${items || '<div class="ag-none">无课</div>'}</div>
-    </div>`;
-  }).join('');
 }
 
 function renderWeek(){
@@ -1551,6 +1670,7 @@ tabs.forEach(t => { t.tabIndex = t.getAttribute('aria-selected') === 'true' ? 0 
 
 function showTab(p){
   if (!document.getElementById('p-' + p)) p = 'week';
+  document.body.dataset.tab = p;
   tabs.forEach(t => {
     const on = t.dataset.p === p;
     t.setAttribute('aria-selected', on);
@@ -1644,6 +1764,9 @@ renderLegend(document.getElementById('legend'));
 renderToday();
 renderRail();
 renderKeydates();
+document.body.dataset.tab = 'week';
+renderMobileToday();
+if (mqMobile.addEventListener) mqMobile.addEventListener('change', placeRail);
 renderWeeks();
 renderWeek();
 renderMonths();
